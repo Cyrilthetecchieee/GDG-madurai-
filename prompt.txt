@@ -1,0 +1,2362 @@
+# Deep End (Riso Notice) — build prompt
+<!--⁠​​​​​​‌​‌​‌​‌​‌‌​‌‌‌‌‌​​​‌​​‌​‌‌‌​‌​‌​​‌‌​​​‌​​​⁠ uberdesigner prompt format v1 · deep-end · v1.0.0 · style riso -->
+
+## Goal
+You're building the website of **Deep End**, an invented open-air swimming club (a 50-metre lido) that swims every
+day of the year. It is loud, warm and a bit cheeky, like a lido noticeboard: cream paper (`#FFFDF8`, chalk
+`#F6F3EA`), pool green (`#02A95C`), tea green (`#C3F0B9`), deep forest ink (`#012D19`) and a rare clay red
+(`#87290F`); giant condensed **Big Shoulders Display** (900, upper case) for headlines, **Schibsted Grotesk** for
+text and big statements, **Permanent Marker** for handwritten overlay words and **Space Mono** for small labels.
+Photos are one green-graded AI-made set (the pool, steam, swim caps, members). Blocks, top to bottom:
+
+**The Riso Notice look.** Deep End printed as the club's risograph notice: two fluorescent inks on pure white paper, with a fine paper grain over everything. Giant condensed headlines sit in the deep purple-navy overprint with a slightly misregistered pink second pass behind them, and white with the same pink shadow on dark grounds. The rail, the timetable field and the highlights are solid teal ink; the timetable's fill bars are pink on navy tracks. Pills and tabs are flat ink shapes with no shadow, no glow. Every photo is a two-ink duotone, pink or teal, shadows floored in navy. The Regulars and the quote are navy, the seams rise in the next section's ink, rules are rough printed lines and the marquee is a pink strip.
+
+The sections below name the Original's colours and materials; this look's are the ones above and in Look.
+Layout, words, motion and timing are the same.
+
+- **Rail (fixed, left, 48 px, green):** a live clock and "Water 9.8°C" written vertically, a depth readout that
+  follows the scroll (0.0 → 2.0 m), a canvas wave meter whose bars swell with the scroll speed (30 fps when idle),
+  and a lifebuoy button that glides back to the top. Hidden on phones.
+- **Header (fixed):** a paper pill with the lifebuoy and the stacked "DEEP / END" wordmark (it slides away while you
+  scroll down and comes back on the way up), a green "Book a swim" pill (ink while the header sits over the green
+  timetable) and a "Menu" pill whose two dots slide together. Menu opens a forest-green overlay out of a circle from
+  the button with five huge links rising in; Escape closes it.
+- **Hero (full screen, pinned):** the photo opens out of a rounded card while it settles from a slight zoom; "WE SWIM /
+  ALL YEAR" (up to 300 px) rises letter by letter; the marker words "even in January" write themselves in with a
+  green swash underneath; a bar at the bottom shows "Next dip Sat 6 Dec, 07:00" and "9.8° Water". Scrolling on, the
+  hero stays put, shrinks a little and dims while the next panel rides over it.
+- **Manifesto:** a white panel with rounded top corners rides up over the hero; a big statement fills in word by word
+  with the scroll (ghost grey to ink, four words in green). Then a pinned stage: "EVERY. / SINGLE. / MORNING." huge
+  in the middle while six photo cards swing in from below one after another, overshoot their angle and land on a
+  messy pile; cards underneath darken a touch as the pile grows and the words shrink back.
+- **Mosaic:** "FIFTY [photo] WINTERS / OF [photo] COLD WATER / AND WARM [photo] / [photo] PEOPLE" in giant type; on
+  scroll each line's words rise in and the photo pills open up inside the line from nothing (with a small turn).
+  Line two is green, line four clay. A short caption below.
+- **Sessions (green field):** the section opens out of a capsule as it scrolls in. "SESSIONS" with the marker words
+  "see you at 7", three tabs (Swims, Water log, Events) with a sliding underline, and a timetable: date, session,
+  water temperature, a fill bar for how full it is and a Book / Waitlist / Enter pill (the water log shows the
+  swimmer count instead). Rows rise in on view and on every tab switch, the bars grow; hovering a row floods it in
+  ink edge to edge. "Full timetable ↗" below.
+- **Seam:** a bubbling liquid edge (SVG metaballs through a goo filter) rises out of the green into the forest section,
+  pushing the timetable up a little as it boils.
+- **The Regulars (forest):** "THE REGULARS" with "since day one", a short intro, and a portrait carousel: native
+  scroll-snap, mouse drag, arrows and arrow keys; cards shrink, dim and tilt with their distance from the centre; a
+  round green "Drag" cursor follows the pointer; the centred swimmer's name (green) and quote show below.
+- **Seam** again, from forest into chalk.
+- **The Club (chalk):** "The pool is / our happy place." (second line green) rising line by line, a sticky aside with
+  the changing huts photo and a line about the club, and three big lists (We run, Swimming alongside, Kept afloat by)
+  whose items rise in and slide green on hover.
+- **The Deep End 50 (paper):** a numbered directory of fifty names in four columns that stagger in; hovering a name
+  shows a photo card that trails the cursor, tilts with its speed and carries the name; the last item "You, next?"
+  links to contact.
+- **Contact (footer):** the white panel lifts away with a curved bottom while a forest quote rises from beneath it:
+  "“THE COLD IS / THE WHOLE / POINT.”" in green, then "Say hi@deepend.example" with a wavy underline that draws
+  itself (and waves on hover), the lido and sauna details, three link words, a green marquee "Swim cold · Stay warm ·
+  Open every day" with lifebuoys whose speed and direction follow the scroll, and the legal line.
+
+Lenis smooth scroll drives everything through GSAP ScrollTrigger; tablets and phones get their own layouts. Reduced
+motion is respected. The code below is complete and must be used **verbatim**: the pins, the pile and the seams are
+tuned together. Your work is the project setup, putting every file in place, downloading the fonts and photos, and
+checking the result against "Done when". Keep the copy and names as given.
+
+## Stack and setup
+- Vite 8 + React 19 + TypeScript (strict), **gsap** (with ScrollTrigger) and **lenis** from npm. Built with react /
+  react-dom 19.3.1, gsap 3.15.1, lenis 1.3.30, vite 8.4.0, @vitejs/plugin-react 6.3.0, typescript 7.0.2 and oxlint
+  1.93.0; newer patch versions are fine.
+- Create and run:
+  ```bash
+  npm create vite@latest deep-end -- --template react-ts   # add --no-interactive, or answer No if it asks to install and start now
+  cd deep-end
+  npm install
+  npm install gsap@3.15.1 lenis@1.3.30
+  ```
+  Start `npm run dev` only once every file below is in place.
+- Delete the scaffold's `src/App.css`, `src/index.css`, `src/assets/` and everything in `public/` (`favicon.svg`,
+  `icons.svg` or `vite.svg`, whichever it made: remove them by name, e.g. `rm public/favicon.svg public/icons.svg`; its `README.md`, `.gitignore` and an unused `@types/node` can stay).
+  Replace `index.html`, `vite.config.ts`, `tsconfig.json` (one file: delete `tsconfig.app.json` and
+  `tsconfig.node.json` if the scaffold made them), `src/main.tsx` and `src/App.tsx` with the versions below, and add
+  every other file.
+- `package.json` scripts: keep `dev` and `preview`; set `"build": "tsc --noEmit && vite build"` and
+  `"lint": "oxlint"` (`npm pkg set scripts.build="tsc --noEmit && vite build" scripts.lint=oxlint`). Newer scaffolds
+  already ship oxlint and an `.oxlintrc.json`: replace that file with the one below. A scaffold that uses ESLint
+  needs `oxlint` added as a dev dependency and ESLint and its config removed.
+- Download the fonts (one static file per weight and script: Big Shoulders Display 700 / 800 / 900, Schibsted
+  Grotesk 400 / 500 / 700 / 800, Space Mono 400 / 700, Permanent Marker 400), their licences and the 24 photos
+  (exact bytes, same names):
+  ```bash
+  mkdir -p public/fonts public/img
+  for f in \
+    fonts/LICENSE-PermanentMarker.txt \
+    fonts/OFL-BigShouldersDisplay.txt \
+    fonts/OFL-SchibstedGrotesk.txt \
+    fonts/OFL-SpaceMono.txt \
+    fonts/big-shoulders-display-latin-700.woff2 \
+    fonts/big-shoulders-display-latin-800.woff2 \
+    fonts/big-shoulders-display-latin-900.woff2 \
+    fonts/big-shoulders-display-latin-ext-700.woff2 \
+    fonts/big-shoulders-display-latin-ext-800.woff2 \
+    fonts/big-shoulders-display-latin-ext-900.woff2 \
+    fonts/permanent-marker-latin-400.woff2 \
+    fonts/schibsted-grotesk-latin-400.woff2 \
+    fonts/schibsted-grotesk-latin-500.woff2 \
+    fonts/schibsted-grotesk-latin-700.woff2 \
+    fonts/schibsted-grotesk-latin-800.woff2 \
+    fonts/schibsted-grotesk-latin-ext-400.woff2 \
+    fonts/schibsted-grotesk-latin-ext-500.woff2 \
+    fonts/schibsted-grotesk-latin-ext-700.woff2 \
+    fonts/schibsted-grotesk-latin-ext-800.woff2 \
+    fonts/space-mono-latin-400.woff2 \
+    fonts/space-mono-latin-700.woff2 \
+    fonts/space-mono-latin-ext-400.woff2 \
+    fonts/space-mono-latin-ext-700.woff2 \
+    img/club-huts.webp \
+    img/fifty-1.webp \
+    img/fifty-2.webp \
+    img/fifty-3.webp \
+    img/fifty-4.webp \
+    img/fifty-5.webp \
+    img/hero.webp \
+    img/pile-1.webp \
+    img/pile-2.webp \
+    img/pile-3.webp \
+    img/pile-4.webp \
+    img/pile-5.webp \
+    img/pile-6.webp \
+    img/pill-1.webp \
+    img/pill-2.webp \
+    img/pill-3.webp \
+    img/pill-4.webp \
+    img/reg-elsie.webp \
+    img/reg-ines.webp \
+    img/reg-joe.webp \
+    img/reg-kwame.webp \
+    img/reg-margaret.webp \
+    img/reg-priya.webp \
+    img/reg-tomasz.webp; do
+    curl -fLo "public/$f" "https://assets.uberdesigner.ai/deep-end/$(basename "$f")"
+  done
+  ```
+- Folder layout:
+  ```
+  public/fonts/LICENSE-PermanentMarker.txt
+  public/fonts/OFL-BigShouldersDisplay.txt
+  public/fonts/OFL-SchibstedGrotesk.txt
+  public/fonts/OFL-SpaceMono.txt
+  public/fonts/big-shoulders-display-latin-700.woff2
+  public/fonts/big-shoulders-display-latin-800.woff2
+  public/fonts/big-shoulders-display-latin-900.woff2
+  public/fonts/big-shoulders-display-latin-ext-700.woff2
+  public/fonts/big-shoulders-display-latin-ext-800.woff2
+  public/fonts/big-shoulders-display-latin-ext-900.woff2
+  public/fonts/permanent-marker-latin-400.woff2
+  public/fonts/schibsted-grotesk-latin-400.woff2
+  public/fonts/schibsted-grotesk-latin-500.woff2
+  public/fonts/schibsted-grotesk-latin-700.woff2
+  public/fonts/schibsted-grotesk-latin-800.woff2
+  public/fonts/schibsted-grotesk-latin-ext-400.woff2
+  public/fonts/schibsted-grotesk-latin-ext-500.woff2
+  public/fonts/schibsted-grotesk-latin-ext-700.woff2
+  public/fonts/schibsted-grotesk-latin-ext-800.woff2
+  public/fonts/space-mono-latin-400.woff2
+  public/fonts/space-mono-latin-700.woff2
+  public/fonts/space-mono-latin-ext-400.woff2
+  public/fonts/space-mono-latin-ext-700.woff2
+  public/img/club-huts.webp
+  public/img/fifty-1.webp
+  public/img/fifty-2.webp
+  public/img/fifty-3.webp
+  public/img/fifty-4.webp
+  public/img/fifty-5.webp
+  public/img/hero.webp
+  public/img/pile-1.webp
+  public/img/pile-2.webp
+  public/img/pile-3.webp
+  public/img/pile-4.webp
+  public/img/pile-5.webp
+  public/img/pile-6.webp
+  public/img/pill-1.webp
+  public/img/pill-2.webp
+  public/img/pill-3.webp
+  public/img/pill-4.webp
+  public/img/reg-elsie.webp
+  public/img/reg-ines.webp
+  public/img/reg-joe.webp
+  public/img/reg-kwame.webp
+  public/img/reg-margaret.webp
+  public/img/reg-priya.webp
+  public/img/reg-tomasz.webp
+  index.html                         title, description, favicon, font + hero preloads, #root
+  vite.config.ts                     React plugin, base './', port 5629
+  tsconfig.json                      strict
+  .oxlintrc.json                     lint rules
+  src/vite-env.d.ts                  vite types
+  src/main.tsx                       stylesheets in order, mount (no StrictMode)
+  src/App.tsx                        section order; starts Lenis once
+  src/content.ts                     every word, number and image slot
+  src/lib/smooth.ts                  Lenis + ScrollTrigger, shared scroll state, anchor glide
+  src/lib/text.tsx                   word and letter splitting
+  src/lib/seam.ts                    the liquid seam (SVG metaballs + goo filter)
+  src/components/Media.tsx
+  src/components/Seam.tsx
+  src/components/Rail.tsx
+  src/components/Header.tsx
+  src/components/Hero.tsx
+  src/components/Manifesto.tsx
+  src/components/Mosaic.tsx
+  src/components/Sessions.tsx
+  src/components/Regulars.tsx
+  src/components/Club.tsx
+  src/components/Fifty.tsx
+  src/components/Contact.tsx
+  src/styles/fonts.css
+  src/styles/base.css
+  src/styles/chrome.css
+  src/styles/hero.css
+  src/styles/manifesto.css
+  src/styles/sessions.css
+  src/styles/regulars.css
+  src/styles/club.css
+  src/styles/contact.css
+  src/styles/riso.css
+  ```
+
+## Look
+Paper and chalk #FFFFFF; ink (the overprint) #221F5C, ink-2 #2D2A75; accent teal #0074B9, accent-deep #005D96; pink ink #FF48B0 (headline shadows, fills, bars, marquee, scribbles on dark); tea is a light pink tint #FFB8E0; clay is a deepened pink #C4127F (one mosaic word); ghost #DDD8EE; mute #55527F. Faces unchanged: Big Shoulders Display, Schibsted Grotesk, Permanent Marker, Space Mono. Grain is an SVG-noise data URI at 20% opacity. Misregistration is a text-shadow of .022em to .035em in pink. Photos use grayscale, contrast and multiply on a pink or teal backing with a navy lighten floor. Rules are displaced SVG lines. Rail wave meter and the first seam use #221F5C, the second seam #FFFFFF.
+
+## Motion (all of it is in the code; for orientation)
+- **Hero entrance:** the frame opens from `inset(14% 10% round 32px)` over 1.4 s (expo in-out) while the photo
+  settles from 1.3× to 1.06× over 2 s; letters rise from 115 % from 0.55 s (1.1 s, 0.03 apart); the scribble wipes in
+  at 1.1 s and its swash draws at 1.6 s; the bar fades up at 0.9 s. On scroll the hero is pinned (no spacing), scales
+  to 0.9, the title lifts 18 % and a dim layer reaches 0.7.
+- **Manifesto:** word colours are scrubbed (0.6 s smoothing) from the text's top at 80 % to its bottom at 45 %. The
+  pile stage pins for 0.6 × the window height per card (3.6 screens), scrub 0.8; each card swings in from 75 % below
+  with its landing angle ±20° plus three times over, landing 0.75 apart; shade layers rise 0.06 per card above.
+- **Mosaic:** per line, scrubbed from its top at 92 % to 45 %: words rise from 100 %, pills open from width 0 and −8°
+  to 1.15–1.8 em.
+- **Sessions:** the clip goes from `inset(0 26% round 50vh)` to full between the section's top at the bottom and at
+  10 %; rows rise 50 px (0.9 s, 0.06 apart), fill bars grow 1.2 s.
+- **Seams:** the liquid rises over 1.05 screens as the seam crosses the window; it only animates while near the
+  screen and pushes the section above it up by up to 0.3 screens.
+- **Carousel:** scale `1 − 0.14 × distance`, rotation `3° × side`, a dim of `0.35 × distance`; the Drag cursor follows
+  with a 0.5 s expo-out lag.
+- **Deep End 50:** names stagger in 0.012 s apart; the hover card follows with 0.6 s lag and tilts up to ±14° with
+  the pointer's speed.
+- **Contact:** the white panel's bottom curves (`--lift` 0 → 1) and the quote rises from −45 % while the quote's top
+  travels from the bottom of the window to the top; the marquee moves 0.6 px per frame plus a boost from the scroll
+  speed (up to 14), reversing with the scroll direction.
+- **Smooth scroll:** Lenis `lerp: 0.09` on the GSAP ticker (no lag smoothing).
+
+## The code
+Every file, verbatim. Put each at the path in its heading.
+
+### `index.html`
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0074B9" />
+    <title>Deep End — Open-Air Swimming Club</title>
+    <meta name="description" content="An open-air swimming club that swims all year: dawn dips, a wood-fired sauna and the warmest people in cold water." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23221f5c'/%3E%3Ccircle cx='20' cy='20' r='15' fill='none' stroke='%23ffffff' stroke-width='9'/%3E%3Ccircle cx='20' cy='20' r='15' fill='none' stroke='%23ff48b0' stroke-width='9' stroke-dasharray='11.78 11.78'/%3E%3C/svg%3E" />
+    <link rel="preload" href="./fonts/big-shoulders-display-latin-900.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/schibsted-grotesk-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./img/hero.webp" as="image" fetchpriority="high" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+      <filter id="riso-teal" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="table" tableValues=".13 .13 .13"/><feFuncG type="table" tableValues=".12 .23 .455"/><feFuncB type="table" tableValues=".36 .36 .725"/></feComponentTransfer></filter>
+      <filter id="riso-pink" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="table" tableValues=".13 .5 1"/><feFuncG type="table" tableValues=".12 .14 .28"/><feFuncB type="table" tableValues=".36 .36 .69"/></feComponentTransfer></filter>
+    </defs></svg>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+```
+
+### `vite.config.ts`
+```ts
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+  base: './',
+  plugins: [react()],
+  build: { assetsInlineLimit: 0 },
+  server: { port: 5629, strictPort: true },
+  preview: { port: 5629, strictPort: true },
+});
+```
+
+### `tsconfig.json`
+```json
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["vite/client"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["src", "vite.config.ts"]
+}
+```
+
+### `.oxlintrc.json`
+```json
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "ignorePatterns": ["dist/**", "node_modules/**"],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
+```
+
+### `src/vite-env.d.ts`
+```ts
+/// <reference types="vite/client" />
+```
+
+### `src/main.tsx`
+```tsx
+import { createRoot } from 'react-dom/client';
+import 'lenis/dist/lenis.css';
+
+import './styles/fonts.css';
+import './styles/base.css';
+import './styles/chrome.css';
+import './styles/hero.css';
+import './styles/manifesto.css';
+import './styles/sessions.css';
+import './styles/regulars.css';
+import './styles/club.css';
+import './styles/contact.css';
+import './styles/riso.css';
+
+import App from './App';
+
+// No StrictMode: the scroll motion attaches to the rendered page once.
+createRoot(document.getElementById('root')!).render(<App />);
+```
+
+### `src/App.tsx`
+```tsx
+import { useEffect } from 'react';
+import { initSmooth, ScrollTrigger } from './lib/smooth';
+import Rail from './components/Rail';
+import Header from './components/Header';
+import Hero from './components/Hero';
+import Manifesto from './components/Manifesto';
+import Mosaic from './components/Mosaic';
+import Sessions from './components/Sessions';
+import Regulars from './components/Regulars';
+import Club from './components/Club';
+import Fifty from './components/Fifty';
+import Contact from './components/Contact';
+import Seam from './components/Seam';
+
+export default function App() {
+  useEffect(() => {
+    const stop = initSmooth();
+    // Fonts change line widths; re-measure triggers once they are in.
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    return stop;
+  }, []);
+
+  return (
+    <>
+      <Rail />
+      <Header />
+      <main className="page">
+        <Hero />
+        <Manifesto />
+        <Mosaic />
+        <Sessions />
+        <Seam color="#221f5c" variant="boil" seed={3} />
+        <Regulars />
+        <Seam color="#ffffff" variant="boil" seed={11} />
+        <Club />
+        <Fifty />
+        <Contact />
+      </main>
+    </>
+  );
+}
+```
+
+### `src/content.ts`
+```ts
+// All site content lives here. Swap texts, numbers and images without touching components.
+// Images: set `src` to a path in public/ (e.g. 'img/hero.webp') or a URL. Set it to null to render a flat colour block.
+// Placeholder tones: 'green' | 'tea' | 'forest' | 'clay' | 'sand' | 'mint'
+
+export type Tone = 'green' | 'tea' | 'forest' | 'clay' | 'sand' | 'mint';
+export interface MediaItem {
+  src: string | null;
+  tone: Tone;
+  alt: string;
+  /** Optional muted loop played over `src` (the poster). */
+  video?: string | null;
+}
+export interface Link { label: string; href: string }
+export interface SessionRow {
+  date: string;
+  name: string;
+  temp: string;
+  /** How full the session is, 0–1 (1 = waitlist). */
+  fill: number;
+  action?: string;
+  /** Water log only: swimmers that morning (replaces the button). */
+  count?: number;
+}
+export interface SessionTab { id: string; label: string; rows: SessionRow[] }
+export interface Person { name: string; quote: string; media: MediaItem }
+
+export const site: {
+  name: string; wordmark: [string, string]; place: string; water: number; cta: Link; nav: Link[]; socials: string[];
+} = {
+  name: 'Deep End',
+  wordmark: ['Deep', 'End'],
+  place: 'Open-air swimming club',
+  water: 9.8, // °C, shown in the rail and hero
+  cta: { label: 'Book a swim', href: '#sessions' },
+  nav: [
+    { label: 'Sessions', href: '#sessions' },
+    { label: 'The Regulars', href: '#regulars' },
+    { label: 'The Club', href: '#club' },
+    { label: 'The Deep End 50', href: '#fifty' },
+    { label: 'Say hello', href: '#contact' },
+  ],
+  socials: ['Photos', 'Swim log', 'Newsletter'],
+};
+
+export const hero: { lines: string[]; scribble: string; media: MediaItem; next: { label: string; when: string } } = {
+  lines: ['We swim', 'all year'],
+  scribble: 'even in January',
+  // Add `video: 'video/hero.mp4'` to play a muted loop over the poster image.
+  media: { src: 'img/hero.webp', video: null, tone: 'forest', alt: 'Swimmers entering the lido at sunrise' },
+  next: { label: 'Next dip', when: 'Sat 6 Dec, 07:00' },
+};
+
+export const manifesto: { text: string; pileTitle: string[]; photos: MediaItem[] } = {
+  // Wrap words in *stars* to paint them in the accent colour.
+  text:
+    'Founded on a frozen morning in 1974, we are a stubborn collective of *dawn swimmers* who refuse to wait for summer. The water is *cold*, the sauna is *hot*, and the people in between are the *warmest* you will ever meet.',
+  pileTitle: ['Every.', 'Single.', 'Morning.'],
+  // Cards land on top of each other while the section is pinned.
+  photos: [
+    { src: 'img/pile-1.webp', tone: 'tea', alt: 'Lane ropes from above' },
+    { src: 'img/pile-2.webp', tone: 'forest', alt: 'Swimmer mid-stroke' },
+    { src: 'img/pile-3.webp', tone: 'clay', alt: 'Steam rising off the water' },
+    { src: 'img/pile-4.webp', tone: 'green', alt: 'Swim caps drying on the ledge' },
+    { src: 'img/pile-5.webp', tone: 'sand', alt: 'Towels on the railings' },
+    { src: 'img/pile-6.webp', tone: 'mint', alt: 'First light over the pool' },
+  ],
+};
+
+export const mosaic: { lines: (string | MediaItem)[][]; caption: string } = {
+  // Each line is a list of words and image slots. Image slots expand into the line on scroll.
+  lines: [
+    ['Fifty', { src: 'img/pill-1.webp', tone: 'tea', alt: 'Pool tiles' }, 'winters'],
+    ['of', { src: 'img/pill-2.webp', tone: 'clay', alt: 'Hand breaking the water' }, 'cold', 'water'],
+    ['and', 'warm', { src: 'img/pill-3.webp', tone: 'forest', alt: 'Members laughing on the deck' }],
+    [{ src: 'img/pill-4.webp', tone: 'green', alt: 'Sauna door' }, 'people'],
+  ],
+  caption: 'Fifty metres long, two metres deep and open every single day of the year. Nobody here is fast. Everybody here shows up.',
+};
+
+export const sessions: { title: string; scribble: string; tabs: SessionTab[]; more: Link } = {
+  title: 'Sessions',
+  scribble: 'see you at 7',
+  tabs: [
+    {
+      id: 'swims',
+      label: 'Swims',
+      rows: [
+        { date: '6 Dec', name: 'Dawn Dip', temp: '9.8°', fill: 0.35, action: 'Book' },
+        { date: '6 Dec', name: 'Ice Mile Training', temp: '9.8°', fill: 0.8, action: 'Book' },
+        { date: '7 Dec', name: 'Sauna Sunday', temp: '9.6°', fill: 1, action: 'Waitlist' },
+        { date: '9 Dec', name: 'First Cold Water', temp: '9.2°', fill: 0.5, action: 'Book' },
+        { date: '13 Dec', name: 'Winter League', temp: '8.9°', fill: 0.6, action: 'Enter' },
+      ],
+    },
+    {
+      id: 'log',
+      label: 'Water log',
+      // `count` replaces the button: swimmers that morning.
+      rows: [
+        { date: '4 Dec', name: 'Light fog', temp: '9.8°', fill: 0.62, count: 124 },
+        { date: '3 Dec', name: 'First frost', temp: '10.1°', fill: 0.48, count: 96 },
+        { date: '2 Dec', name: 'North wind', temp: '10.3°', fill: 0.4, count: 81 },
+        { date: '1 Dec', name: 'Still water', temp: '10.6°', fill: 0.7, count: 139 },
+      ],
+    },
+    {
+      id: 'events',
+      label: 'Events',
+      rows: [
+        { date: '21 Dec', name: 'Solstice Swim', temp: '~8°', fill: 0.9, action: 'Book' },
+        { date: '1 Jan', name: 'New Year Plunge', temp: '~7°', fill: 0.75, action: 'Book' },
+        { date: '24 Jan', name: 'Club Ice Champs', temp: '~5°', fill: 0.3, action: 'Enter' },
+      ],
+    },
+  ],
+  more: { label: 'Full timetable', href: '#sessions' },
+};
+
+export const regulars: { title: string; scribble: string; intro: string; people: Person[] } = {
+  title: 'The Regulars',
+  scribble: 'since day one',
+  intro: 'Bakers, surgeons, retired postmen and one very committed dog-walker. These are the people who keep the lights on and the water broken.',
+  people: [
+    { name: 'Margaret Okafor', quote: 'I came for my knees. I stayed for the gossip.', media: { src: 'img/reg-margaret.webp', tone: 'tea', alt: 'Portrait of Margaret' } },
+    { name: 'Tomasz Wierzba', quote: 'The first ten seconds are a negotiation. After that, it is church.', media: { src: 'img/reg-tomasz.webp', tone: 'green', alt: 'Portrait of Tomasz' } },
+    { name: 'Priya Raman', quote: 'Best meeting of my day and nobody brings a laptop.', media: { src: 'img/reg-priya.webp', tone: 'clay', alt: 'Portrait of Priya' } },
+    { name: 'Joe Hartigan', quote: 'I have missed four mornings since 1996. Two were weddings.', media: { src: 'img/reg-joe.webp', tone: 'sand', alt: 'Portrait of Joe' } },
+    { name: 'Ines Duarte', quote: 'Learned to swim at forty. Learned to scream at forty-one.', media: { src: 'img/reg-ines.webp', tone: 'mint', alt: 'Portrait of Ines' } },
+    { name: 'Kwame Asante', quote: 'Cold water is the only thing that shuts my brain up.', media: { src: 'img/reg-kwame.webp', tone: 'tea', alt: 'Portrait of Kwame' } },
+    { name: 'Elsie Brandt', quote: 'They built the sauna for me. I asked nicely for thirty years.', media: { src: 'img/reg-elsie.webp', tone: 'green', alt: 'Portrait of Elsie' } },
+  ],
+};
+
+export const club: {
+  headline: string[];
+  aside: { media: MediaItem; text: string };
+  lists: { label: string; items: string[]; more?: string }[];
+} = {
+  headline: ['The pool is', 'our happy place.'],
+  aside: {
+    media: { src: 'img/club-huts.webp', tone: 'tea', alt: 'Changing huts' },
+    text: 'No owners, no shareholders, no velvet rope. Every penny from memberships goes back into the water, the heaters and the biscuit tin.',
+  },
+  lists: [
+    { label: 'We run', items: ['Dawn Dips', 'Ice Mile Training', 'First Cold Water', 'Sauna Sundays', 'Winter League'] },
+    { label: 'Swimming alongside', items: ['Harbour Rowing Club', 'Northside Bakery', 'St. Agnes Hospital', 'Saltmarsh Coffee'], more: '+ 31 more' },
+    { label: 'Kept afloat by', items: ['1,240 members', '86 volunteers', '1 very old boiler'] },
+  ],
+};
+
+export const fifty: { title: string; intro: string; names: string[]; photos: MediaItem[] } = {
+  title: 'The Deep End 50',
+  intro: 'Fifty years, fifty swimmers who made this place.',
+  names: [
+    'Elsie Brandt', 'Arthur Penhale', 'Margaret Okafor', 'Dev Kapoor', 'Rosa Lindqvist', 'Joe Hartigan', 'Nell Abernathy', 'Samir Haddad',
+    'Agnes Muir', 'Felix Okoro', 'Hana Sato', 'Bill Treloar', 'Kwame Asante', 'Maeve Doherty', 'Luis Carvalho', 'Ruth Feldman',
+    'Tomasz Wierzba', 'Amara Nwosu', 'George Pryce', 'Lena Vogel', 'Ines Duarte', 'Owen Pritchard', 'Yara Haddad', 'Pat Quinlan',
+    'Priya Raman', 'Morris Elkin', 'Sunniva Berg', 'Ade Bello', 'Clara Monteiro', 'Hugh Fennimore', 'Zofia Nowak', 'Ray Calloway',
+    'Mina Park', 'Duncan Ferrie', 'Leila Farouk', 'Tess Rowntree', 'Ibrahim Sow', 'Molly Kerrigan', 'Erik Dahl', 'Bea Lacroix',
+    'Kofi Mensah', 'Iris Whitlock', 'Nadia Petrova', 'Stan Wiśniewski', 'June Ashby', 'Rafael Ortiz', 'Edith Crane', 'Theo Mbeki',
+    'Lou Fairweather', 'You, next?',
+  ],
+  // Photos cycle under the cursor while hovering names.
+  photos: [
+    { src: 'img/fifty-1.webp', tone: 'tea', alt: 'Club swimmers in the 1970s' },
+    { src: 'img/fifty-2.webp', tone: 'green', alt: 'Club noticeboard' },
+    { src: 'img/fifty-3.webp', tone: 'clay', alt: 'Trophy shelf' },
+    { src: 'img/fifty-4.webp', tone: 'mint', alt: 'Two friends stepping into the water' },
+    { src: 'img/fifty-5.webp', tone: 'sand', alt: 'Wet footprints by the pool' },
+  ],
+};
+
+export const contact: {
+  quote: string[]; quoteBy: string; email: string; blocks: { label: string; lines: string[] }[]; marquee: string; legal: string;
+} = {
+  quote: ['“The cold is', 'the whole', 'point.”'],
+  quoteBy: 'Elsie Brandt, member since 1974',
+  email: 'hi@deepend.example',
+  blocks: [
+    { label: 'The lido', lines: ['Marine Parade', 'Gate 3, by the boathouse', 'Open 06:00 – 20:00'] },
+    { label: 'The sauna', lines: ['Wood-fired, 12 seats', 'Tue – Sun, 07:00 – 13:00'] },
+  ],
+  marquee: 'Swim cold · Stay warm · Open every day · ',
+  legal: '© 2026 Deep End Swimming Club',
+};
+```
+
+### `src/lib/smooth.ts`
+```ts
+import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import type { MouseEvent } from 'react';
+
+gsap.registerPlugin(ScrollTrigger);
+// Mobile URL-bar show/hide changes the viewport height; don't recalculate every pin for it.
+ScrollTrigger.config({ ignoreMobileResize: true });
+
+export const reduced =
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Shared scroll state read by the rail meter and the marquee.
+export const scrollState: { velocity: number; progress: number; direction: number; lenis: Lenis | null } = {
+  velocity: 0,
+  progress: 0,
+  direction: 1,
+  lenis: null,
+};
+type ScrollListener = (e: Lenis) => void;
+const listeners = new Set<ScrollListener>();
+// Subscribe to Lenis scroll events instead of polling in a rAF loop.
+export function onScroll(fn: ScrollListener): () => void {
+  listeners.add(fn);
+  return () => {
+    listeners.delete(fn);
+  };
+}
+
+export function initSmooth(): () => void {
+  const lenis = new Lenis({ lerp: 0.09, smoothWheel: !reduced, wheelMultiplier: 1 });
+  scrollState.lenis = lenis;
+  lenis.on('scroll', (e: Lenis) => {
+    scrollState.velocity = e.velocity;
+    scrollState.progress = e.progress || 0;
+    scrollState.direction = e.direction || scrollState.direction;
+    ScrollTrigger.update();
+    listeners.forEach((fn) => fn(e));
+  });
+  const tick = (t: number) => lenis.raf(t * 1000);
+  gsap.ticker.add(tick);
+  gsap.ticker.lagSmoothing(0);
+  return () => {
+    gsap.ticker.remove(tick);
+    lenis.destroy();
+    scrollState.lenis = null;
+  };
+}
+
+export function scrollToHash(href: string): void {
+  const el = href === '#top' ? document.body : document.querySelector<HTMLElement>(href);
+  if (!el) return;
+  if (scrollState.lenis) scrollState.lenis.scrollTo(href === '#top' ? 0 : el, { duration: 1.6 });
+  else el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+}
+
+// Click handler for in-page anchors so they glide through Lenis.
+export function onAnchor(e: MouseEvent<HTMLAnchorElement>): void {
+  const href = e.currentTarget.getAttribute('href');
+  if (href && href.startsWith('#')) {
+    e.preventDefault();
+    scrollToHash(href);
+  }
+}
+
+export { gsap, ScrollTrigger };
+```
+
+### `src/lib/text.tsx`
+```tsx
+import type { ReactNode } from 'react';
+
+// Splits "plain *accent* words" into word spans; accent words get the `is-accent` class.
+export function Words({ text, className = 'w' }: { text: string; className?: string }) {
+  const parts = text.split(/(\*[^*]+\*)/g).filter(Boolean);
+  const out: ReactNode[] = [];
+  parts.forEach((part, i) => {
+    const accent = part.startsWith('*');
+    const clean = accent ? part.slice(1, -1) : part;
+    clean.split(/(\s+)/).forEach((tok, j) => {
+      if (!tok) return;
+      if (/^\s+$/.test(tok)) out.push(' ');
+      else
+        out.push(
+          <span key={`${i}-${j}`} className={`${className}${accent ? ' is-accent' : ''}`}>
+            {tok}
+          </span>
+        );
+    });
+  });
+  return out;
+}
+
+// Splits a line into masked characters for the hero rise.
+export function Chars({ text }: { text: string }) {
+  return [...text].map((ch, i) => (
+    <span className="ch" key={i} aria-hidden="true">
+      <span className="ch__in">{ch === ' ' ? ' ' : ch}</span>
+    </span>
+  ));
+}
+```
+
+### `src/lib/seam.ts`
+```ts
+// Living seam: the next section's colour rises over the previous one as a liquid mass
+// (SVG metaballs + goo filter), driven by scroll. Variant 'boil' throws up bubbles like a pool.
+import { reduced } from './smooth';
+
+const NS = 'http://www.w3.org/2000/svg';
+export type SeamVariant = 'boil' | 'swell';
+export interface SeamOptions { color?: string; variant?: SeamVariant; seed?: number; parallax?: number }
+
+const VARIANTS: Record<SeamVariant, { lumps: number; bubbles: number; wave: number; rise: number }> = {
+  boil: { lumps: 22, bubbles: 26, wave: 22, rise: 240 },
+  swell: { lumps: 14, bubbles: 8, wave: 34, rise: 120 },
+};
+
+function rng(seed: number): () => number {
+  let a = (seed * 2654435761) >>> 0 || 1;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export function createSeam(el: HTMLElement, { color = '#000', variant = 'boil', seed = 1, parallax = 0.3 }: SeamOptions = {}): { destroy(): void } {
+  const v = VARIANTS[variant] || VARIANTS.boil;
+  const rand = rng(seed);
+  const id = `goo-${seed}-${Math.round(rand() * 1e6)}`;
+
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'seam__svg');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML = `<defs><filter id="${id}" x="-5%" y="-60%" width="110%" height="220%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="b"/>
+    <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -11"/></filter></defs>
+    <g filter="url(#${id})" fill="${color}"><rect x="-40"/></g>`;
+  el.appendChild(svg);
+  const g = svg.querySelector('g')!;
+  const rect = svg.querySelector('rect')!;
+  const mk = () => { const c = document.createElementNS(NS, 'circle'); g.appendChild(c); return c; };
+
+  const lumps = Array.from({ length: v.lumps }, () => ({ c: mk(), ph: rand() * 6.28, sp: 0.6 + rand() * 0.9, a: 0.5 + rand() }));
+  const bubbles = Array.from({ length: v.bubbles }, () => ({ c: mk(), x: rand(), off: rand(), sp: 0.12 + rand() * 0.22, r: 0.4 + rand() * 0.9 }));
+
+  let W = 0, H = 0, vh = 0, raf = 0, on = false;
+  const prev = el.previousElementSibling as HTMLElement | null;
+
+  const resize = () => {
+    W = el.clientWidth; vh = window.innerHeight; H = Math.round(vh * 0.55);
+    svg.setAttribute('width', String(W)); svg.setAttribute('height', String(H));
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.style.height = `${H}px`;
+    rect.setAttribute('width', String(W + 80));
+  };
+
+  const frame = (now: number) => {
+    const t = reduced ? 0 : now / 1000;
+    const top = el.getBoundingClientRect().top;
+    const k = Math.min(1, Math.max(0, (vh - top) / (vh * 1.05)));
+    const e = k * k * (3 - 2 * k);
+    const act = reduced ? 0 : Math.sin(Math.PI * k);
+    const R = (W / (v.lumps - 1)) * 0.85;
+    const surface = H - 18 - e * (H - 18);
+
+    rect.setAttribute('y', String(surface + R * 0.5));
+    rect.setAttribute('height', String(H - surface + 40));
+    lumps.forEach((l, i) => {
+      l.c.setAttribute('cx', String((i / (v.lumps - 1)) * W));
+      l.c.setAttribute('cy', String(surface + R * 0.55 + Math.sin(t * l.sp + l.ph) * (6 + act * v.wave) * l.a));
+      l.c.setAttribute('r', String(R * (0.85 + 0.25 * Math.sin(t * 0.7 + l.ph))));
+    });
+    bubbles.forEach((b) => {
+      const p = (t * b.sp + b.off) % 1;
+      const r = (8 + 20 * b.r) * (1 - p) * (0.25 + act);
+      b.c.setAttribute('cx', String(b.x * W + Math.sin(t * 1.3 + b.off * 9) * 18));
+      b.c.setAttribute('cy', String(surface - p * (40 + act * v.rise) + R * 0.3));
+      b.c.setAttribute('r', String(Math.max(0, r)));
+    });
+
+    if (prev && parallax && !reduced) prev.style.transform = `translate3d(0, ${(e * vh * parallax).toFixed(1)}px, 0)`;
+    if (on) raf = requestAnimationFrame(frame);
+  };
+
+  resize();
+  frame(performance.now());
+  const ro = new ResizeObserver(resize);
+  ro.observe(document.documentElement);
+  const io = new IntersectionObserver(([en]) => {
+    on = en.isIntersecting;
+    cancelAnimationFrame(raf);
+    if (on) raf = requestAnimationFrame(frame);
+  }, { rootMargin: '100% 0px 100% 0px' });
+  io.observe(el);
+
+  return {
+    destroy() {
+      on = false; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); svg.remove();
+      if (prev) prev.style.transform = '';
+    },
+  };
+}
+```
+
+### `src/components/Media.tsx`
+```tsx
+import type { CSSProperties } from 'react';
+import type { MediaItem } from '../content';
+
+// Renders an image when `media.src` is set, otherwise a flat colour placeholder in the slot's tone.
+export default function Media({ media, className = '', style, eager = false }: { media: Partial<MediaItem>; className?: string; style?: CSSProperties; eager?: boolean }) {
+  // Looping background video; `src` doubles as the poster frame.
+  if (media.video) {
+    return (
+      <video
+        className={`media ${className}`}
+        src={media.video}
+        poster={media.src || undefined}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-label={media.alt || ''}
+        style={style}
+      />
+    );
+  }
+  if (media.src) {
+    return (
+      <img
+        className={`media ${className}`}
+        src={media.src}
+        alt={media.alt || ''}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        fetchPriority={eager ? 'high' : undefined}
+        draggable="false"
+        style={style}
+      />
+    );
+  }
+  return (
+    <div className={`media ph ph--${media.tone || 'tea'} ${className}`} role="img" aria-label={media.alt || ''} style={style} />
+  );
+}
+```
+
+### `src/components/Seam.tsx`
+```tsx
+import { useEffect, useRef } from 'react';
+import { createSeam, type SeamVariant } from '../lib/seam';
+
+// Zero-height marker between two sections. `color` must match the next section's background.
+export default function Seam({ color, variant = 'boil', seed = 1, parallax = 0.3 }: { color: string; variant?: SeamVariant; seed?: number; parallax?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const s = createSeam(ref.current!, { color, variant, seed, parallax });
+    return () => s.destroy();
+  }, [color, variant, seed, parallax]);
+  return <div className="seam" ref={ref} aria-hidden="true" />;
+}
+```
+
+### `src/components/Rail.tsx`
+```tsx
+import { useEffect, useRef, useState } from 'react';
+import { site } from '../content';
+import { scrollState, scrollToHash, reduced } from '../lib/smooth';
+
+// Fixed left rail: live clock, water temperature, depth readout and a wave meter driven by scroll speed.
+export default function Rail() {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const depth = useRef<HTMLSpanElement>(null);
+  const [time, setTime] = useState(() => clock());
+
+  useEffect(() => {
+    const id = setInterval(() => setTime(clock()), 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    const c = canvas.current!;
+    const ctx = c.getContext('2d')!;
+    let raf = 0, w = 0, h = 0, energy = 0, phase = 0;
+    const history: number[] = new Array(64).fill(0);
+
+    const size = () => {
+      const r = c.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = r.width; h = r.height;
+      c.width = w * dpr; c.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    size();
+    const ro = new ResizeObserver(size);
+    ro.observe(c);
+
+    let last = 0;
+    const draw = (now: number) => {
+      raf = requestAnimationFrame(draw);
+      // Hidden rail (mobile) costs nothing; when idle, 30 fps is plenty for the meter.
+      if (!w) return;
+      if (energy < 0.05 && Math.abs(scrollState.velocity) < 0.5 && now - last < 33) return;
+      last = now;
+      const v = Math.min(Math.abs(scrollState.velocity) / 40, 1);
+      energy += (v - energy) * 0.12;
+      phase += 0.05 + energy * 0.4;
+      const idle = reduced ? 0.15 : 0.18 + Math.sin(phase * 0.7) * 0.06;
+      history.unshift(Math.max(idle, energy) * (0.55 + Math.random() * 0.45));
+      history.length = 64;
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = '#221f5c';
+      const step = h / history.length;
+      const mid = w / 2;
+      history.forEach((a, i) => {
+        const len = Math.max(1, a * (w * 0.42));
+        ctx.globalAlpha = 1 - i / history.length;
+        ctx.fillRect(mid - len, i * step, len * 2, Math.max(1, step * 0.5));
+      });
+      ctx.globalAlpha = 1;
+
+      if (depth.current) depth.current.textContent = `${(scrollState.progress * 2).toFixed(1)} m`;
+    };
+    raf = requestAnimationFrame(draw);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); };
+  }, []);
+
+  return (
+    <aside className="rail" aria-label="Pool conditions">
+      <div className="rail__top">
+        <span className="rail__v">{time}</span>
+        <span className="rail__v rail__v--strong">Water {site.water.toFixed(1)}°C</span>
+      </div>
+      <span className="rail__v rail__depth" ref={depth}>0.0 m</span>
+      <canvas className="rail__wave" ref={canvas} aria-hidden="true" />
+      <button className="rail__buoy" onClick={() => scrollToHash('#top')} aria-label="Back to top">
+        <Buoy />
+      </button>
+    </aside>
+  );
+}
+
+function clock(): string {
+  const d = new Date();
+  return [d.getHours(), d.getMinutes(), d.getSeconds()].map((n) => String(n).padStart(2, '0')).join(':');
+}
+
+export function Buoy({ className = '' }: { className?: string }) {
+  return (
+    <svg className={`buoy ${className}`} viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" strokeWidth="9" />
+      <circle cx="20" cy="20" r="15" fill="none" style={{ stroke: 'var(--accent)' }} strokeWidth="9" strokeDasharray="11.78 11.78" />
+    </svg>
+  );
+}
+```
+
+### `src/components/Header.tsx`
+```tsx
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { site } from '../content';
+import { gsap, scrollState, scrollToHash, reduced, onScroll } from '../lib/smooth';
+import { Buoy } from './Rail';
+
+export default function Header() {
+  const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const overlay = useRef<HTMLDivElement>(null);
+
+  // Wordmark slides away while scrolling down, comes back on the way up.
+  useEffect(() => onScroll((e) => setHidden(e.scroll > window.innerHeight * 0.6 && e.direction > 0)), []);
+
+  useEffect(() => {
+    const lenis = scrollState.lenis;
+    if (open) lenis?.stop();
+    else lenis?.start();
+    const el = overlay.current;
+    if (!el) return;
+    const links = el.querySelectorAll('.menu__link');
+    if (open) {
+      gsap.set(el, { visibility: 'visible' });
+      gsap.fromTo(el, { clipPath: 'circle(0% at calc(100% - 60px) 40px)' }, { clipPath: 'circle(150% at calc(100% - 60px) 40px)', duration: reduced ? 0 : 0.9, ease: 'expo.inOut' });
+      gsap.fromTo(links, { yPercent: 110 }, { yPercent: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06, delay: 0.35 });
+    } else {
+      gsap.to(el, { clipPath: 'circle(0% at calc(100% - 60px) 40px)', duration: reduced ? 0 : 0.7, ease: 'expo.inOut', onComplete: () => gsap.set(el, { visibility: 'hidden' }) });
+    }
+  }, [open]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const go = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    setOpen(false);
+    setTimeout(() => scrollToHash(href), 350);
+  };
+
+  return (
+    <>
+      <header className="hdr">
+        <a href="#top" className={`hdr__mark${hidden ? ' is-hidden' : ''}`} onClick={(e) => go(e, '#top')} aria-label={`${site.name}, home`}>
+          <Buoy />
+          <span>{site.wordmark[0]}<br />{site.wordmark[1]}</span>
+        </a>
+        <div className="hdr__right">
+          <a className="pill pill--accent" href={site.cta.href} onClick={(e) => go(e, site.cta.href)}>{site.cta.label}</a>
+          <button className={`pill pill--menu${open ? ' is-open' : ''}`} onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="menu">
+            <span className="pill__dots" aria-hidden="true"><i /><i /></span>
+            {open ? 'Close' : 'Menu'}
+          </button>
+        </div>
+      </header>
+
+      <div className="menu" id="menu" ref={overlay} aria-hidden={!open} data-lenis-prevent>
+        <nav className="menu__nav">
+          {site.nav.map((n) => (
+            <a key={n.href} href={n.href} className="menu__row" onClick={(e) => go(e, n.href)} tabIndex={open ? 0 : -1}>
+              <span className="menu__link">{n.label}</span>
+            </a>
+          ))}
+        </nav>
+        <div className="menu__foot">
+          <span>{site.place}</span>
+          <span>Water today {site.water.toFixed(1)}°C</span>
+        </div>
+      </div>
+    </>
+  );
+}
+```
+
+### `src/components/Hero.tsx`
+```tsx
+import { useLayoutEffect, useRef } from 'react';
+import { hero, site } from '../content';
+import { gsap, ScrollTrigger, reduced } from '../lib/smooth';
+import { Chars } from '../lib/text';
+import Media from './Media';
+
+export default function Hero() {
+  const root = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: 0.1 });
+      // The frame opens out of a rounded card while the photo settles from a slight zoom.
+      tl.fromTo('.hero__frame', { clipPath: 'inset(14% 10% 14% 10% round 32px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: reduced ? 0 : 1.4, ease: 'expo.inOut' }, 0)
+        .fromTo('.hero__media', { scale: 1.3 }, { scale: 1.06, duration: reduced ? 0 : 2, ease: 'expo.out' }, 0)
+        .fromTo('.hero__title .ch__in', { yPercent: 115 }, { yPercent: 0, duration: 1.1, stagger: 0.03 }, 0.55)
+        .fromTo('.hero__scribble', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.9, ease: 'power2.inOut' }, 1.1)
+        .fromTo('.hero__swash path', { strokeDashoffset: 400 }, { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut' }, 1.6)
+        .fromTo('.hero__bar > *', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.08 }, 0.9);
+
+      if (!reduced) {
+        // The hero stays put while the white manifesto panel rides up over it.
+        const st = { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true };
+        ScrollTrigger.create({ trigger: root.current, start: 'top top', end: 'bottom top', pin: true, pinSpacing: false });
+        gsap.to('.hero__frame', { scale: 0.9, ease: 'none', scrollTrigger: st });
+        gsap.to('.hero__title', { yPercent: -18, scale: 0.92, ease: 'none', scrollTrigger: st });
+        gsap.to('.hero__bar', { opacity: 0, y: -40, ease: 'none', scrollTrigger: { ...st, end: '40% top' } });
+        gsap.fromTo('.hero__dim', { opacity: 0 }, { opacity: 0.7, ease: 'none', scrollTrigger: st });
+      }
+    }, root);
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section className="hero" id="top" ref={root}>
+      <div className="hero__frame">
+        <Media media={hero.media} className="hero__media" eager />
+        <div className="hero__shade" />
+      </div>
+      <div className="hero__dim" aria-hidden="true">
+      </div>
+
+      <h1 className="hero__title" aria-label={hero.lines.join(' ')}>
+        {hero.lines.map((l) => (
+          <span className="hero__line" key={l}><Chars text={l} /></span>
+        ))}
+        <span className="hero__scribble" aria-hidden="true">
+          {hero.scribble}
+          <svg className="hero__swash" viewBox="0 0 300 30" preserveAspectRatio="none">
+            <path d="M4 20 C 60 6, 120 28, 180 14 S 270 8, 296 16" pathLength="400" strokeDasharray="400" />
+          </svg>
+        </span>
+      </h1>
+
+      <div className="hero__bar">
+        <div className="hero__next">
+          <span className="hero__k">{hero.next.label}</span>
+          <span className="hero__when">{hero.next.when}</span>
+        </div>
+        <div className="hero__temp">
+          <span className="hero__deg">{site.water.toFixed(1)}°</span>
+          <span className="hero__k">Water</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+```
+
+### `src/components/Manifesto.tsx`
+```tsx
+import { useLayoutEffect, useRef } from 'react';
+import { manifesto } from '../content';
+import { gsap, reduced } from '../lib/smooth';
+import { Words } from '../lib/text';
+import Media from './Media';
+
+// Where each card lands: offset from centre (vw / vh), rotation, width, aspect ratio.
+const LAND = [
+  { x: -17, y: -6, r: -9, w: 1, ar: '4 / 5' },
+  { x: 14, y: 4, r: 7, w: 0.9, ar: '3 / 4' },
+  { x: -4, y: 9, r: -3, w: 1.1, ar: '1 / 1' },
+  { x: 22, y: -10, r: 12, w: 0.8, ar: '4 / 5' },
+  { x: -24, y: 12, r: 5, w: 0.85, ar: '3 / 4' },
+  { x: 3, y: -4, r: -13, w: 1, ar: '5 / 4' },
+];
+
+// Statement that fills in word by word, then a pinned stage where photos drop onto a pile.
+export default function Manifesto() {
+  const root = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo('.mf__text .w', { color: 'var(--ghost)' }, {
+        color: (_i: number, el: Element) => (el.classList.contains('is-accent') ? 'var(--accent)' : 'var(--ink)'),
+        stagger: 0.1, ease: 'none',
+        scrollTrigger: { trigger: '.mf__text', start: 'top 80%', end: 'bottom 45%', scrub: reduced ? false : 0.6 },
+      });
+
+      const cards = gsap.utils.toArray<HTMLElement>('.mf__card');
+      // Decode photos up front so they never paint for the first time mid-flight.
+      root.current!.querySelectorAll<HTMLImageElement>('.mf__card img').forEach((img) => img.decode?.().catch(() => {}));
+      // On narrow screens the pile spreads less so cards stay on screen.
+      const vw = () => (window.innerWidth / 100) * (window.innerWidth < 700 ? 0.55 : 1);
+      const vh = () => window.innerHeight / 100;
+      cards.forEach((c, i) => {
+        const l = LAND[i % LAND.length];
+        gsap.set(c, { xPercent: -50, yPercent: -50, x: () => l.x * vw(), y: () => window.innerHeight, rotate: l.r * 3, force3D: true });
+      });
+      if (reduced) {
+        cards.forEach((c, i) => gsap.set(c, { y: LAND[i % LAND.length].y * vh(), rotate: LAND[i % LAND.length].r }));
+        return;
+      }
+
+      const tl = gsap.timeline({
+        // force3D keeps every card on its own GPU layer for the whole ride: no matrix3d → matrix swap,
+        // which is what made cards flash as they settled.
+        defaults: { ease: 'power3.out', force3D: true },
+        scrollTrigger: {
+          trigger: '.mf__stage', start: 'top top', end: () => `+=${cards.length * 0.6 * window.innerHeight}`,
+          pin: true, scrub: 0.8, invalidateOnRefresh: true,
+        },
+      });
+      cards.forEach((c, i) => {
+        const l = LAND[i % LAND.length];
+        // Each card swings in from below, overshoots its angle, settles on the pile.
+        tl.fromTo(c, { y: () => window.innerHeight * 0.75, x: () => (l.x * 0.4) * vw(), rotate: l.r * 3 - (i % 2 ? 20 : -20) },
+          { y: () => l.y * vh(), x: () => l.x * vw(), rotate: l.r, duration: 1 }, i * 0.75);
+        // Cards underneath dim a touch as the pile grows (opacity of a shade layer, not a CSS filter).
+        if (i > 0) tl.to(cards.slice(0, i).map((x) => x.querySelector('.mf__shade')), { opacity: (k: number) => Math.min(i - k, 4) * 0.06, duration: 1, ease: 'none' }, i * 0.75);
+      });
+      tl.to('.mf__big', { scale: 0.88, opacity: 0.5, duration: cards.length * 0.75, ease: 'none' }, 0);
+    }, root);
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section className="mf" ref={root}>
+      <div className="band mf__intro">
+        <p className="mf__text"><Words text={manifesto.text} /></p>
+      </div>
+      <div className="mf__stage">
+        <p className="mf__big" aria-hidden="true">
+          {manifesto.pileTitle.map((l) => <span key={l}>{l}</span>)}
+        </p>
+        {manifesto.photos.map((p, i) => (
+          <figure className="mf__card" key={i} style={{ width: `calc(clamp(150px, 22vw, 360px) * ${LAND[i % LAND.length].w})`, aspectRatio: LAND[i % LAND.length].ar, zIndex: i + 1 }}>
+            <Media media={p} eager />
+            <span className="mf__shade" aria-hidden="true" />
+          </figure>
+        ))}
+      </div>
+    </section>
+  );
+}
+```
+
+### `src/components/Mosaic.tsx`
+```tsx
+import { useLayoutEffect, useRef } from 'react';
+import { mosaic } from '../content';
+import { gsap, reduced } from '../lib/smooth';
+import Media from './Media';
+
+// Headline mosaic: giant words with photo pills that open up inside the line.
+export default function Mosaic() {
+  const root = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>('.mo__line').forEach((line) => {
+        const st = { trigger: line, start: 'top 92%', end: 'top 45%', scrub: reduced ? false : 0.8 };
+        gsap.fromTo(line.querySelectorAll('.mo__word'), { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, stagger: 0.12, ease: 'power3.out', scrollTrigger: st });
+        gsap.fromTo(line.querySelectorAll('.mo__pill'), { width: 0, rotate: -8 }, { width: (_i: number, el: HTMLElement) => el.dataset.w ?? '0px', rotate: 0, ease: 'power3.inOut', scrollTrigger: st });
+      });
+      gsap.fromTo('.mo__cap', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.mo__cap', start: 'top 90%' } });
+    }, root);
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section className="mo band" ref={root} aria-label="Fifty winters of cold water and warm people">
+      <div className="mo__lines" aria-hidden="true">
+        {mosaic.lines.map((line, li) => (
+          <div className="mo__line" key={li}>
+            {line.map((item, i) =>
+              typeof item === 'string' ? (
+                <span className="mo__mask" key={i}><span className="mo__word">{item}</span></span>
+              ) : (
+                <span className="mo__pill" key={i} data-w={['1.6em', '1.15em', '1.8em', '1.6em'][li % 4]}>
+                  <Media media={item} eager />
+                </span>
+              )
+            )}
+          </div>
+        ))}
+      </div>
+      <p className="mo__cap">{mosaic.caption}</p>
+    </section>
+  );
+}
+```
+
+### `src/components/Sessions.tsx`
+```tsx
+import { useLayoutEffect, useRef, useState } from 'react';
+import { sessions } from '../content';
+import { gsap, ScrollTrigger, reduced, onAnchor } from '../lib/smooth';
+
+// Timetable on a full green field, with tabs.
+export default function Sessions() {
+  const root = useRef<HTMLElement>(null);
+  const list = useRef<HTMLUListElement>(null);
+  const [active, setActive] = useState(sessions.tabs[0].id);
+  const tab = sessions.tabs.find((t) => t.id === active) ?? sessions.tabs[0];
+  const isLog = active === 'log';
+
+  useLayoutEffect(() => {
+    const ctx = gsap.context(() => {
+      // The green field opens out of a capsule, like the photo pills in the mosaic above.
+      if (!reduced) {
+        gsap.fromTo(root.current,
+          { clipPath: 'inset(0% 26% 0% 26% round 50vh)' },
+          { clipPath: 'inset(0% 0% 0% 0% round 0vh)', ease: 'none', scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'top 10%', scrub: true } });
+      }
+      // The green CTA would vanish on the green field: switch it to ink while the header sits over it.
+      ScrollTrigger.create({ trigger: root.current, start: 'top 60px', end: 'bottom 60px', toggleClass: { targets: document.body, className: 'on-green' } });
+      gsap.fromTo('.ss__title .ss__big', { yPercent: 100 }, { yPercent: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.ss__title', start: 'top 85%' } });
+      gsap.fromTo('.ss__title .scribble', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1, delay: 0.4, ease: 'power2.inOut', scrollTrigger: { trigger: '.ss__title', start: 'top 85%' } });
+    }, root);
+    return () => ctx.revert();
+  }, []);
+
+  // Rows rise in on first view and on every tab switch.
+  useLayoutEffect(() => {
+    const rows = list.current!.querySelectorAll('.ss__row');
+    const tw = gsap.fromTo(rows, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: reduced ? 0 : 0.9, ease: 'expo.out', stagger: 0.06, scrollTrigger: { trigger: list.current, start: 'top 85%' } });
+    gsap.fromTo(list.current!.querySelectorAll('.ss__fill'), { scaleX: 0 }, { scaleX: (_i: number, el: HTMLElement) => Number(el.dataset.v), duration: 1.2, ease: 'expo.out', delay: 0.2, stagger: 0.06, scrollTrigger: { trigger: list.current, start: 'top 85%' } });
+    return () => tw.scrollTrigger?.kill();
+  }, [active]);
+
+  return (
+    <section className="ss band" id="sessions" ref={root}>
+      <div className="ss__head">
+        <h2 className="ss__title">
+          <span className="ss__mask"><span className="ss__big">{sessions.title}</span></span>
+          <span className="scribble scribble--light">{sessions.scribble}</span>
+        </h2>
+        <div className="ss__tabs" role="tablist" aria-label="Timetable views">
+          {sessions.tabs.map((t) => (
+            <button key={t.id} role="tab" aria-selected={t.id === active} className={`ss__tab${t.id === active ? ' is-on' : ''}`} onClick={() => setActive(t.id)}>
+              {t.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <ul className="ss__list" ref={list} key={active}>
+        {tab.rows.map((r, i) => (
+          <li className="ss__row" key={i}>
+            <span className="ss__date">{r.date}</span>
+            <span className="ss__session">{r.name}</span>
+            <span className="ss__temp">{r.temp}</span>
+            <span className="ss__track" aria-hidden="true"><span className="ss__fill" data-v={r.fill} /></span>
+            {isLog ? (
+              <span className="ss__count">{r.count}</span>
+            ) : (
+              <a className={`ss__btn${r.fill >= 1 ? ' is-ghost' : ''}`} href="#contact" onClick={onAnchor}>{r.action}</a>
+            )}
+          </li>
+        ))}
+      </ul>
+
+      <a className="ss__more" href={sessions.more.href} onClick={onAnchor}>
+        {sessions.more.label}
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 L15 5 M7 5 H15 V13" /></svg>
+      </a>
+    </section>
+  );
+}
+```
+
+### `src/components/Regulars.tsx`
+```tsx
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { regulars } from '../content';
+import { gsap, reduced } from '../lib/smooth';
+import Media from './Media';
+
+// Portrait carousel: native scroll-snap, mouse drag, arrows and keys; the centred card leads.
+export default function Regulars() {
+  const root = useRef<HTMLElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const cursor = useRef<HTMLSpanElement>(null);
+  const [idx, setIdx] = useState(0);
+  const people = regulars.people;
+
+  useLayoutEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo('.rg__big', { yPercent: 100 }, { yPercent: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: root.current, start: 'top 75%' } });
+      gsap.fromTo('.rg__card', { x: 200, opacity: 0 }, { x: 0, opacity: 1, duration: 1.4, ease: 'expo.out', stagger: 0.07, scrollTrigger: { trigger: '.rg__track', start: 'top 85%' } });
+    }, root);
+    return () => ctx.revert();
+  }, []);
+
+  // Scale cards by distance from centre and track which one is active.
+  useEffect(() => {
+    const el = track.current!;
+    let raf = 0;
+    const update = () => {
+      const mid = el.getBoundingClientRect().left + el.clientWidth / 2;
+      let best = 0, bestD = Infinity;
+      [...el.children].forEach((child, i) => {
+        const card = child as HTMLElement;
+        const r = card.getBoundingClientRect();
+        const d = (r.left + r.width / 2 - mid) / r.width;
+        const a = Math.min(Math.abs(d), 1.6);
+        card.style.setProperty('--k', a.toFixed(3));
+        card.style.setProperty('--d', Math.max(-1.6, Math.min(1.6, d)).toFixed(3));
+        if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = i; }
+      });
+      setIdx(best);
+    };
+    const onScroll = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); };
+    update();
+    el.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => { el.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(raf); };
+  }, []);
+
+  const goTo = (i: number) => {
+    const el = track.current!;
+    const n = Math.max(0, Math.min(people.length - 1, i));
+    el.children[n].scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+  };
+
+  // Mouse drag (touch already scrolls natively).
+  const onDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return;
+    const el = track.current!;
+    const startX = e.clientX, start = el.scrollLeft;
+    let moved = false;
+    el.classList.add('is-drag');
+    const move = (ev: globalThis.PointerEvent) => { const dx = ev.clientX - startX; if (Math.abs(dx) > 3) moved = true; el.scrollLeft = start - dx; };
+    const up = (ev: globalThis.PointerEvent) => {
+      el.classList.remove('is-drag');
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      const dx = ev.clientX - startX;
+      if (moved) goTo(idx + (dx < -40 ? 1 : dx > 40 ? -1 : 0));
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+
+  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(idx + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(idx - 1); }
+  };
+
+  // Floating "Drag" cursor over the track.
+  const follow = useRef<{ x: (v: number) => void; y: (v: number) => void } | null>(null);
+  const onMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (!follow.current) {
+      follow.current = {
+        x: gsap.quickTo(cursor.current, 'x', { duration: 0.5, ease: 'expo.out' }),
+        y: gsap.quickTo(cursor.current, 'y', { duration: 0.5, ease: 'expo.out' }),
+      };
+    }
+    const r = root.current!.getBoundingClientRect();
+    follow.current.x(e.clientX - r.left);
+    follow.current.y(e.clientY - r.top);
+  };
+
+  const p = people[idx];
+
+  return (
+    <section className="rg band" id="regulars" ref={root}>
+      <div className="rg__head">
+        <h2 className="rg__title">
+          <span className="rg__mask"><span className="rg__big">{regulars.title}</span></span>
+          <span className="scribble">{regulars.scribble}</span>
+        </h2>
+        <p className="rg__intro">{regulars.intro}</p>
+      </div>
+
+      <div className="rg__stage" onPointerMove={onMove}>
+        <div className="rg__track" ref={track} tabIndex={0} onKeyDown={onKey} onPointerDown={onDown} aria-label="Regular swimmers, use arrow keys to browse">
+          {people.map((m, i) => (
+            <figure className="rg__card" key={m.name} onClick={() => goTo(i)} aria-current={i === idx}>
+              <Media media={m.media} />
+            </figure>
+          ))}
+        </div>
+        <span className="rg__cursor" ref={cursor} aria-hidden="true">Drag</span>
+      </div>
+
+      <div className="rg__foot">
+        <div className="rg__who" key={p.name}>
+          <span className="rg__name">{p.name}</span>
+          <q className="rg__quote">{p.quote}</q>
+        </div>
+        <div className="rg__ctrl">
+          <button className="rg__arrow" onClick={() => goTo(idx - 1)} aria-label="Previous swimmer" disabled={idx === 0}>
+            <svg viewBox="0 0 24 24"><path d="M15 5 L8 12 L15 19" /></svg>
+          </button>
+          <button className="rg__arrow" onClick={() => goTo(idx + 1)} aria-label="Next swimmer" disabled={idx === people.length - 1}>
+            <svg viewBox="0 0 24 24"><path d="M9 5 L16 12 L9 19" /></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+```
+
+### `src/components/Club.tsx`
+```tsx
+import { useLayoutEffect, useRef } from 'react';
+import { club } from '../content';
+import { gsap } from '../lib/smooth';
+import Media from './Media';
+
+// Big lists with a sticky aside.
+export default function Club() {
+  const root = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo('.cl__h .cl__in', { yPercent: 105 }, { yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: '.cl__h', start: 'top 85%' } });
+      gsap.utils.toArray<HTMLElement>('.cl__list').forEach((list) => {
+        gsap.fromTo(list.querySelectorAll('.cl__item'), { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1, ease: 'expo.out', stagger: 0.05, scrollTrigger: { trigger: list, start: 'top 85%' } });
+      });
+    }, root);
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section className="cl band" id="club" ref={root}>
+      <h2 className="cl__h">
+        {club.headline.map((l, i) => (
+          <span className="cl__mask" key={l}><span className={`cl__in${i === 1 ? ' is-accent' : ''}`}>{l}</span></span>
+        ))}
+      </h2>
+
+      <div className="cl__grid">
+        <aside className="cl__aside">
+          <Media media={club.aside.media} className="cl__img" />
+          <p className="cl__p">{club.aside.text}</p>
+        </aside>
+
+        <div className="cl__lists">
+          {club.lists.map((l) => (
+            <div className="cl__list" key={l.label}>
+              <span className="cl__label">{l.label}</span>
+              <ul>
+                {l.items.map((it) => <li className="cl__item" key={it}>{it}</li>)}
+                {l.more && <li className="cl__item cl__more">{l.more}</li>}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+```
+
+### `src/components/Fifty.tsx`
+```tsx
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { fifty } from '../content';
+import { gsap, onAnchor } from '../lib/smooth';
+import Media from './Media';
+
+// Numbered directory of fifty names; a photo card trails the cursor and tilts with its speed.
+export default function Fifty() {
+  const root = useRef<HTMLElement>(null);
+  const card = useRef<HTMLDivElement>(null);
+  const [hover, setHover] = useState(-1);
+
+  useLayoutEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo('.ff__big', { yPercent: 100 }, { yPercent: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: root.current, start: 'top 80%' } });
+      gsap.fromTo('.ff__item', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out', stagger: { each: 0.012, grid: 'auto', from: 'start' }, scrollTrigger: { trigger: '.ff__grid', start: 'top 85%' } });
+    }, root);
+    return () => ctx.revert();
+  }, []);
+
+  useEffect(() => {
+    const el = card.current;
+    const xTo = gsap.quickTo(el, 'x', { duration: 0.6, ease: 'expo.out' });
+    const yTo = gsap.quickTo(el, 'y', { duration: 0.6, ease: 'expo.out' });
+    const rTo = gsap.quickTo(el, 'rotation', { duration: 0.8, ease: 'expo.out' });
+    let lastX = 0;
+    const move = (e: PointerEvent) => {
+      const r = root.current!.getBoundingClientRect();
+      xTo(e.clientX - r.left); yTo(e.clientY - r.top);
+      rTo(Math.max(-14, Math.min(14, (e.clientX - lastX) * 0.6)));
+      lastX = e.clientX;
+    };
+    const node = root.current!;
+    node.addEventListener('pointermove', move);
+    return () => node.removeEventListener('pointermove', move);
+  }, []);
+
+  const shown = Math.max(hover, 0) % fifty.photos.length;
+  const last = fifty.names.length - 1;
+
+  return (
+    <section className="ff band" id="fifty" ref={root}>
+      <div className="ff__head">
+        <h2 className="ff__title"><span className="ff__mask"><span className="ff__big">{fifty.title}</span></span></h2>
+        <p className="ff__intro">{fifty.intro}</p>
+      </div>
+
+      <ol className="ff__grid" onPointerLeave={() => setHover(-1)}>
+        {fifty.names.map((n, i) => (
+          <li className={`ff__item${i === last ? ' is-you' : ''}`} key={n} onPointerEnter={() => setHover(i)}>
+            {i === last ? (
+              <a href="#contact" onClick={onAnchor}><span className="ff__n">{String(i + 1).padStart(2, '0')}</span>{n}</a>
+            ) : (
+              <span><span className="ff__n">{String(i + 1).padStart(2, '0')}</span>{n}</span>
+            )}
+          </li>
+        ))}
+      </ol>
+
+      <div className={`ff__card${hover >= 0 && hover !== last ? ' is-on' : ''}`} ref={card} aria-hidden="true">
+        {fifty.photos.map((ph, i) => (
+          <Media key={i} media={{ ...ph, alt: '' }} className={`ff__ph${i === shown ? ' is-shown' : ''}`} />
+        ))}
+        <span className="ff__cardname">{hover >= 0 ? fifty.names[hover] : ''}</span>
+      </div>
+    </section>
+  );
+}
+```
+
+### `src/components/Contact.tsx`
+```tsx
+import { useEffect, useLayoutEffect, useRef } from 'react';
+import { contact, site } from '../content';
+import { gsap, scrollState, reduced } from '../lib/smooth';
+import { Buoy } from './Rail';
+
+export default function Contact() {
+  const root = useRef<HTMLElement>(null);
+  const strip = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo('.ct__q .ct__in', { yPercent: 110, rotate: 4 }, { yPercent: 0, rotate: 0, duration: 1.3, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: '.ct__q', start: 'top 80%' } });
+      // The white Deep End 50 panel lifts away with rounded corners; the quote rises from beneath it.
+      if (!reduced) {
+        const st = { trigger: '.ct__quote', start: 'top bottom', end: 'top top', scrub: true };
+        gsap.fromTo(document.querySelector('.ff'), { '--lift': 0 }, { '--lift': 1, ease: 'none', scrollTrigger: st });
+        gsap.fromTo('.ct__lift', { yPercent: -45 }, { yPercent: 0, ease: 'none', scrollTrigger: st });
+      }
+      gsap.fromTo('.ct__wave path', { strokeDashoffset: 1000 }, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut', scrollTrigger: { trigger: '.ct__mail', start: 'top 90%' } });
+    }, root);
+    return () => ctx.revert();
+  }, []);
+
+  // Marquee speed follows scroll velocity and direction.
+  useEffect(() => {
+    if (reduced) return;
+    const el = strip.current!;
+    let x = 0, raf = 0, on = false;
+    const loop = () => {
+      if (!on) return;
+      const half = el.scrollWidth / 2;
+      const boost = Math.min(Math.abs(scrollState.velocity) * 0.25, 14);
+      x -= (0.6 + boost) * (scrollState.direction || 1);
+      if (x <= -half) x += half;
+      if (x > 0) x -= half;
+      el.style.transform = `translate3d(${x}px,0,0)`;
+      raf = requestAnimationFrame(loop);
+    };
+    const io = new IntersectionObserver(([en]) => {
+      on = en.isIntersecting;
+      cancelAnimationFrame(raf);
+      if (on) raf = requestAnimationFrame(loop);
+    });
+    io.observe(el.parentElement!);
+    return () => { on = false; cancelAnimationFrame(raf); io.disconnect(); };
+  }, []);
+
+  const words = Array.from({ length: 6 }, () => contact.marquee);
+
+  return (
+    <footer className="ct" id="contact" ref={root}>
+      <div className="ct__quote band">
+        <div className="ct__lift">
+        <blockquote className="ct__q">
+          {contact.quote.map((l) => <span className="ct__mask" key={l}><span className="ct__in">{l}</span></span>)}
+        </blockquote>
+        <span className="ct__by">{contact.quoteBy}</span>
+        </div>
+      </div>
+
+      <div className="ct__main band">
+        <p className="ct__say">
+          Say{' '}
+          <a className="ct__mail" href={`mailto:${contact.email}`}>
+            {contact.email}
+            <svg className="ct__wave" viewBox="0 0 600 24" preserveAspectRatio="none" aria-hidden="true">
+              <path pathLength="1000" strokeDasharray="1000" d="M2 12 Q 27 2 52 12 T 102 12 T 152 12 T 202 12 T 252 12 T 302 12 T 352 12 T 402 12 T 452 12 T 502 12 T 552 12 T 598 12" />
+            </svg>
+          </a>
+        </p>
+
+        <div className="ct__grid">
+          {contact.blocks.map((b) => (
+            <div className="ct__block" key={b.label}>
+              <span className="ct__label">{b.label}</span>
+              {b.lines.map((l) => <span key={l}>{l}</span>)}
+            </div>
+          ))}
+          <ul className="ct__social">
+            {site.socials.map((s) => <li key={s}><a href="#contact" onClick={(e) => e.preventDefault()}>{s}</a></li>)}
+          </ul>
+        </div>
+      </div>
+
+      <div className="ct__strip" aria-hidden="true">
+        <div className="ct__track" ref={strip}>
+          {[...words, ...words].map((w, i) => (
+            <span key={i}>{w}<Buoy /></span>
+          ))}
+        </div>
+      </div>
+
+      <div className="ct__legal band">
+        <span>{contact.legal}</span>
+        <span>{site.place}</span>
+      </div>
+    </footer>
+  );
+}
+```
+
+### `src/styles/fonts.css`
+```css
+/* Self-hosted fonts: Big Shoulders Display, Schibsted Grotesk and Space Mono (OFL), Permanent Marker (Apache 2.0). Licences beside the files in public/fonts. */
+@font-face { font-family: 'Big Shoulders Display'; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/big-shoulders-display-latin-ext-700.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Big Shoulders Display'; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/big-shoulders-display-latin-700.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Big Shoulders Display'; font-style: normal; font-weight: 800; font-display: swap; src: url(/fonts/big-shoulders-display-latin-ext-800.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Big Shoulders Display'; font-style: normal; font-weight: 800; font-display: swap; src: url(/fonts/big-shoulders-display-latin-800.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Big Shoulders Display'; font-style: normal; font-weight: 900; font-display: swap; src: url(/fonts/big-shoulders-display-latin-ext-900.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Big Shoulders Display'; font-style: normal; font-weight: 900; font-display: swap; src: url(/fonts/big-shoulders-display-latin-900.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Schibsted Grotesk'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/schibsted-grotesk-latin-ext-400.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Schibsted Grotesk'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/schibsted-grotesk-latin-400.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Schibsted Grotesk'; font-style: normal; font-weight: 500; font-display: swap; src: url(/fonts/schibsted-grotesk-latin-ext-500.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Schibsted Grotesk'; font-style: normal; font-weight: 500; font-display: swap; src: url(/fonts/schibsted-grotesk-latin-500.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Schibsted Grotesk'; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/schibsted-grotesk-latin-ext-700.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Schibsted Grotesk'; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/schibsted-grotesk-latin-700.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Schibsted Grotesk'; font-style: normal; font-weight: 800; font-display: swap; src: url(/fonts/schibsted-grotesk-latin-ext-800.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Schibsted Grotesk'; font-style: normal; font-weight: 800; font-display: swap; src: url(/fonts/schibsted-grotesk-latin-800.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Permanent Marker'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/permanent-marker-latin-400.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Space Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/space-mono-latin-ext-400.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Space Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/space-mono-latin-400.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Space Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/space-mono-latin-ext-700.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Space Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/space-mono-latin-700.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+```
+
+### `src/styles/base.css`
+```css
+/*
+  VOICE   loud, warm, a bit cheeky — a members' swimming club, not a spa
+  IDEA    a lido noticeboard printed as the club's risograph notice: two inks on white paper
+  COLOUR  fluorescent pink + blue-teal riso ink on pure white; where they overprint: a deep purple-navy (the ink for text and the dark sections)
+  TYPE    Big Shoulders Display (condensed caps) / Schibsted Grotesk / Permanent Marker / Space Mono
+  LAYOUT  fixed left rail, full-bleed bands, giant type that runs to the edges
+*/
+:root {
+  --chalk: #ffffff;
+  --paper: #ffffff;
+  --ink: #221f5c;
+  --ink-2: #2d2a75;
+  --accent: #0074b9;
+  --accent-deep: #005d96;
+  --pink: #ff48b0;
+  --tea: #ffb8e0;
+  --clay: #c4127f;
+  --ghost: #ddd8ee;
+  --mute: #55527f;
+
+  --rail: 48px;
+  --pad: clamp(20px, 4vw, 64px);
+  --display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+  --sans: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --marker: 'Permanent Marker', 'Comic Sans MS', cursive;
+  --mono: 'Space Mono', ui-monospace, monospace;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 17px/1.5 var(--sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--tea); color: var(--ink); }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+h1, h2, h3, p, figure, blockquote { margin: 0; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.page { padding-left: var(--rail); }
+.band { padding: clamp(80px, 11vw, 180px) var(--pad); position: relative; }
+
+/* Handwritten overlay word */
+.scribble {
+  font-family: var(--marker);
+  color: var(--accent);
+  font-size: clamp(22px, 3.2vw, 46px);
+  line-height: 1;
+  transform: rotate(-6deg);
+  display: inline-block;
+  white-space: nowrap;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 400;
+}
+.scribble--light { color: var(--tea); }
+
+/* Pills */
+.pill {
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 44px; padding: 0 20px; border-radius: 999px;
+  font: 700 15px/1 var(--sans); letter-spacing: -0.01em;
+  background: var(--paper); color: var(--ink);
+  transition: transform .5s var(--ease), background .3s, color .3s;
+}
+.pill:hover { transform: translateY(-2px); }
+.pill--accent { background: var(--accent); color: #fff; }
+.pill--accent:hover { background: var(--ink); color: var(--paper); }
+
+/* Media + placeholders */
+.media { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ph { position: relative; overflow: hidden; }
+.ph--green { background: #0074b9; }
+.ph--tea { background: #ffb8e0; }
+.ph--forest { background: #2d2a75; }
+.ph--clay { background: #c4127f; }
+.ph--sand { background: #ffe6f4; }
+.ph--mint { background: #7cc4ee; }
+
+@media (max-width: 760px) {
+  :root { --rail: 0px; }
+  body { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+```
+
+### `src/styles/chrome.css`
+```css
+/* Rail */
+.rail {
+  position: fixed; inset: 0 auto 0 0; width: var(--rail); z-index: 40;
+  background: var(--accent); color: #fff;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 18px 0 12px; gap: 18px;
+}
+.rail__top { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.rail__v {
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font: 400 11px/1 var(--mono); letter-spacing: .04em; white-space: nowrap;
+}
+.rail__v--strong { font-weight: 700; }
+.rail__depth { opacity: 1; }
+.rail__wave { flex: 1; width: 100%; display: block; }
+.rail__buoy { width: 34px; height: 34px; color: var(--paper); transition: transform .8s var(--ease); }
+.rail__buoy:hover { transform: rotate(180deg); }
+.buoy { width: 100%; height: 100%; display: block; }
+.rail__buoy .buoy circle:last-child { stroke: var(--ink); }
+
+/* Header */
+.hdr {
+  position: fixed; top: 0; left: var(--rail); right: 0; z-index: 50;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 18px var(--pad); pointer-events: none;
+}
+.hdr > * { pointer-events: auto; }
+.hdr__mark {
+  display: flex; align-items: center; gap: 10px; height: 52px; padding: 6px 18px 6px 6px;
+  border-radius: 999px; background: var(--paper); color: var(--ink);
+  font: 900 19px/.84 var(--display); text-transform: uppercase; letter-spacing: .01em;
+    transition: transform .7s var(--ease), opacity .5s;
+}
+.hdr__mark .buoy { width: 40px; height: 40px; color: var(--paper); transition: transform .8s var(--ease); }
+.hdr__mark .buoy circle:first-child { stroke: #fff; }
+.hdr__mark:hover .buoy { transform: rotate(135deg); }
+.hdr__mark.is-hidden { transform: translateY(-120%); opacity: 0; }
+.hdr__right { display: flex; gap: 8px; }
+.pill__dots { display: inline-flex; gap: 3px; }
+.pill__dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); transition: transform .5s var(--ease); }
+.pill--menu.is-open .pill__dots i:first-child { transform: translateX(6px); }
+.pill--menu.is-open .pill__dots i:last-child { transform: translateX(-6px); }
+
+/* Menu overlay */
+.menu {
+  position: fixed; inset: 0; z-index: 45; visibility: hidden;
+  background: var(--ink); color: var(--chalk);
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 110px var(--pad) 28px calc(var(--rail) + var(--pad));
+  clip-path: circle(0% at calc(100% - 60px) 40px);
+}
+.menu__nav {
+  display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto;
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; margin-bottom: 20px;
+}
+.menu__nav::-webkit-scrollbar { display: none; }
+.menu__row { display: block; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,.18); }
+.menu__link {
+  display: block; padding: .06em 0;
+  /* Five rows always fit: size follows the smaller of width and free height. */
+  font: 900 clamp(34px, min(9vw, calc((100svh - 230px) / 5.6)), 132px)/.92 var(--display); text-transform: uppercase;
+  transition: color .3s, transform .6s var(--ease);
+}
+.menu__row:hover .menu__link { color: var(--accent); transform: translateX(24px); }
+.menu__foot { display: flex; justify-content: space-between; gap: 20px; font: 400 12px/1.4 var(--mono); opacity: .7; flex-wrap: wrap; }
+
+@media (max-width: 760px) {
+  .rail { display: none; }
+  .hdr { padding: 14px 16px; }
+  .hdr .pill--accent { display: none; }
+}
+
+/* Living seam between sections */
+.seam { position: relative; height: 0; z-index: 6; pointer-events: none; }
+.seam__svg { position: absolute; left: 0; bottom: -2px; width: 100%; display: block; overflow: visible; }
+
+.on-green .pill--accent { background: var(--ink); }
+.pill--accent { transition: transform .5s var(--ease), background .4s, color .3s; }
+```
+
+### `src/styles/hero.css`
+```css
+.hero {
+  position: relative; height: 100svh; min-height: 620px;
+  color: var(--paper); overflow: hidden; background: var(--ink);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 var(--pad) 28px;
+}
+.hero__frame { position: absolute; inset: 0; overflow: hidden; transform-origin: 50% 0%; will-change: transform; }
+.hero__dim { position: absolute; inset: 0; z-index: 3; background: var(--ink); opacity: 0; pointer-events: none; will-change: opacity; }
+.hero__media { position: absolute; inset: 0; will-change: transform; transform-origin: 50% 40%; }
+.hero__shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(34,31,92,.3) 0%, rgba(34,31,92,.12) 30%, rgba(34,31,92,.3) 60%, rgba(34,31,92,.72) 100%);
+}
+
+.hero__title {
+  position: relative; z-index: 2; align-self: center; text-align: center; will-change: transform;
+  font: 900 clamp(76px, 16.5vw, 300px)/.8 var(--display);
+  text-transform: uppercase; letter-spacing: -.01em;
+  margin-bottom: clamp(28px, 6vh, 80px);
+}
+.hero__line { display: block; white-space: nowrap; }
+.ch { display: inline-block; overflow: hidden; vertical-align: top; padding-top: .04em; margin-top: -.04em; }
+.ch__in { display: inline-block; will-change: transform; }
+.hero__scribble {
+  position: absolute; right: -2%; bottom: -.32em;
+  font-family: var(--marker); font-size: clamp(30px, 5vw, 84px);
+  color: var(--pink); text-transform: none; letter-spacing: 0; font-weight: 400; line-height: 1;
+  transform: rotate(-7deg); white-space: nowrap;
+}
+.hero__swash { position: absolute; left: 0; right: 0; bottom: -.32em; width: 100%; height: .4em; overflow: visible; }
+.hero__swash path { fill: none; stroke: var(--pink); stroke-width: 5; stroke-linecap: round; }
+
+.hero__bar {
+  position: relative; z-index: 2;
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
+  border-top: 1px solid #fff; padding-top: 18px;
+}
+.hero__next, .hero__temp { display: flex; flex-direction: column; gap: 6px; }
+.hero__temp { align-items: flex-end; text-align: right; }
+.hero__k { font: 400 12px/1.3 var(--mono); opacity: .8; }
+.hero__when { font: 800 clamp(26px, 3vw, 44px)/1 var(--display); text-transform: uppercase; }
+.hero__deg { font: 900 clamp(48px, 6vw, 96px)/.85 var(--display); color: var(--tea); }
+
+@media (max-width: 760px) {
+  .hero { padding-bottom: 20px; }
+  .hero__scribble { right: 0; bottom: -.5em; }
+}
+```
+
+### `src/styles/manifesto.css`
+```css
+/* Manifesto — white panel that rides up over the pinned hero */
+.mf {
+  position: relative; z-index: 2; background: var(--paper);
+  border-radius: clamp(24px, 4vw, 56px) clamp(24px, 4vw, 56px) 0 0;
+}
+.mf__intro { padding-bottom: clamp(30px, 4vw, 60px); }
+.mf__text {
+  font: 800 clamp(34px, 5.4vw, 96px)/.98 var(--sans);
+  letter-spacing: -.045em; max-width: 15.5em; text-wrap: pretty;
+}
+.mf__text .w { color: var(--ghost); }
+
+.mf__stage { position: relative; height: 100vh; height: 100svh; overflow: clip; background: var(--paper); }
+.mf__big {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  font: 900 clamp(70px, 14vw, 250px)/.82 var(--display); text-transform: uppercase; color: var(--ink);
+  transform-origin: center; will-change: transform, opacity;
+}
+.mf__big span:nth-child(2) { color: var(--accent); }
+.mf__card {
+  position: absolute; left: 50%; top: 50%; margin: 0;
+  border-radius: 8px; overflow: hidden; will-change: transform;
+  backface-visibility: hidden; contain: layout paint;
+}
+
+/* Mosaic */
+.mo { background: var(--paper); text-align: center; padding-top: clamp(60px, 8vw, 120px); }
+.mo__lines { font: 900 clamp(38px, 11.4vw, 216px)/.86 var(--display); text-transform: uppercase; letter-spacing: -.005em; }
+.mo__line { display: flex; justify-content: center; align-items: center; gap: .16em; white-space: nowrap; }
+.mo__mask { display: inline-block; overflow: hidden; padding-top: .05em; }
+.mo__word { display: inline-block; }
+.mo__pill {
+  display: inline-block; height: .72em; width: 0; border-radius: 999px; overflow: hidden;
+  flex: none; transform-origin: center; align-self: center;
+}
+.mo__line:nth-child(2) .mo__word { color: var(--accent); }
+.mo__line:nth-child(4) .mo__word { color: var(--clay); }
+.mo__cap {
+  max-width: 34ch; margin: clamp(40px, 5vw, 72px) auto 0;
+  font: 500 clamp(17px, 1.5vw, 21px)/1.45 var(--sans); color: var(--mute);
+}
+
+.mf__card .media { backface-visibility: hidden; }
+.mf__shade { position: absolute; inset: 0; background: var(--ink); opacity: 0; pointer-events: none; }
+```
+
+### `src/styles/sessions.css`
+```css
+.ss { background: var(--accent); color: #fff; }
+.ss__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+.ss__title { position: relative; font: 900 clamp(80px, 15vw, 260px)/.8 var(--display); text-transform: uppercase; }
+.ss__mask { display: block; overflow: hidden; padding-top: .05em; }
+.ss__big { display: block; }
+.ss__title .scribble { position: absolute; right: -.2em; top: -.1em; transform: rotate(-8deg) translateX(30%); }
+
+.ss__tabs { display: flex; gap: 22px; padding-bottom: 12px; }
+.ss__tab {
+  font: 800 clamp(20px, 2vw, 28px)/1 var(--display); text-transform: uppercase;
+  padding: 8px 0; position: relative; opacity: .94; transition: opacity .3s;
+}
+.ss__tab::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: currentColor;
+  transform: scaleX(0); transform-origin: right; transition: transform .6s var(--ease);
+}
+.ss__tab:hover, .ss__tab.is-on { opacity: 1; }
+.ss__tab.is-on::after { transform: scaleX(1); transform-origin: left; }
+
+.ss__list { margin-top: clamp(40px, 5vw, 70px); }
+.ss__row {
+  position: relative; isolation: isolate;
+  display: grid; align-items: center; gap: 24px;
+  grid-template-columns: minmax(100px, 1fr) minmax(0, 2.8fr) minmax(90px, .9fr) minmax(120px, 1.4fr) 140px;
+  padding: 28px 0; border-top: 2px solid var(--ink);
+  transition: color .35s;
+}
+.ss__row:last-child { border-bottom: 2px solid var(--ink); }
+/* Hover fill runs past the section padding to both screen edges. */
+.ss__row::before {
+  content: ''; position: absolute; z-index: -1;
+  top: -2px; bottom: -2px; left: calc(-1 * var(--pad)); right: calc(-1 * var(--pad));
+  background: var(--ink);
+  transform: scaleY(0); transform-origin: bottom; transition: transform .55s var(--ease);
+}
+.ss__row:hover { color: var(--paper); }
+.ss__row:hover::before { transform: scaleY(1); transform-origin: top; }
+
+.ss__date { font: 900 clamp(28px, 2.6vw, 42px)/.9 var(--display); text-transform: uppercase; white-space: nowrap; }
+.ss__session { font: 800 clamp(28px, 3vw, 50px)/.95 var(--display); text-transform: uppercase; }
+.ss__temp { font: 900 clamp(34px, 3.4vw, 56px)/1 var(--display); white-space: nowrap; }
+.ss__track { display: block; height: 8px; border-radius: 9px; background: var(--ink); overflow: hidden; }
+.ss__row:hover .ss__track { background: #fff; }
+.ss__fill { display: block; height: 100%; width: 100%; background: var(--pink); transform-origin: left; border-radius: 9px; }
+.ss__row:hover .ss__fill { background: var(--pink); }
+.ss__count { justify-self: end; font: 900 clamp(34px, 3.4vw, 56px)/1 var(--display); }
+
+.ss__btn {
+  justify-self: end; height: 50px; padding: 0 28px; border-radius: 999px;
+  display: inline-flex; align-items: center;
+  font: 800 19px/1 var(--display); text-transform: uppercase; letter-spacing: .02em;
+  background: var(--ink); color: var(--paper);
+  transition: background .3s, color .3s, transform .5s var(--ease);
+}
+.ss__row:hover .ss__btn { background: var(--tea); color: var(--ink); }
+.ss__btn:hover { transform: scale(1.06); }
+.ss__btn.is-ghost { background: transparent; box-shadow: inset 0 0 0 2px currentColor; color: inherit; }
+.ss__row:hover .ss__btn.is-ghost { background: transparent; color: var(--tea); }
+
+.ss__more {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 34px;
+  font: 800 22px/1 var(--display); text-transform: uppercase;
+}
+.ss__more svg { width: 20px; height: 20px; transition: transform .5s var(--ease); }
+.ss__more path { fill: none; stroke: currentColor; stroke-width: 2.4; }
+.ss__more:hover svg { transform: translate(4px, -4px); }
+
+@media (max-width: 900px) {
+  .ss__row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 12px; }
+  .ss__date { grid-column: 1; }
+  .ss__temp { grid-column: 2; grid-row: 1 / span 2; justify-self: end; }
+  .ss__session { grid-column: 1; }
+  .ss__track { grid-column: 1; }
+  .ss__btn, .ss__count { grid-column: 2; grid-row: 3; }
+  .ss__title .scribble { transform: rotate(-8deg); right: 0; top: -.4em; }
+}
+```
+
+### `src/styles/regulars.css`
+```css
+.rg { background: var(--ink); color: var(--chalk); padding-left: 0; padding-right: 0; padding-bottom: max(30vh, 220px); overflow: hidden; }
+.rg__head {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap;
+  padding: 0 var(--pad);
+}
+.rg__title { position: relative; font: 900 clamp(72px, 13vw, 230px)/.8 var(--display); text-transform: uppercase; }
+.rg__mask { display: block; overflow: hidden; padding-top: .05em; }
+.rg__big { display: block; }
+.rg__title .scribble { position: absolute; left: 38%; bottom: -.55em; }
+.rg__intro { max-width: 30ch; font: 500 18px/1.45 var(--sans); color: rgba(255,255,255,.78); }
+
+.rg__stage { position: relative; margin-top: clamp(56px, 7vw, 110px); cursor: none; }
+.rg__track {
+  display: flex; gap: clamp(14px, 2vw, 28px); overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding: 30px calc(50% - clamp(120px, 13vw, 210px)) 40px;
+  user-select: none;
+}
+.rg__track::-webkit-scrollbar { display: none; }
+.rg__track.is-drag { scroll-snap-type: none; }
+.rg__track.is-drag .rg__card { pointer-events: none; }
+.rg__card {
+  --k: 1; --d: 0;
+  flex: none; width: clamp(240px, 26vw, 420px); aspect-ratio: 4/5; scroll-snap-align: center;
+  position: relative; border-radius: 10px; overflow: hidden;
+  transform: scale(calc(1 - var(--k) * .14)) rotate(calc(var(--d) * 3deg));
+  backface-visibility: hidden;
+  transition: transform .2s linear;
+}
+.rg__card::after { content: ''; position: absolute; inset: 0; background: var(--ink); opacity: calc(var(--k) * .35); pointer-events: none; }
+.rg__tag {
+  position: absolute; left: 14px; top: 14px;
+  font: 800 16px/1 var(--display); text-transform: uppercase;
+  background: var(--chalk); color: var(--ink); padding: 7px 10px; border-radius: 999px;
+}
+.rg__cursor {
+  position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none;
+  width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--accent); color: var(--ink);
+  font: 900 20px/1 var(--display); text-transform: uppercase;
+  opacity: 0; scale: .4; transition: opacity .3s, scale .5s var(--ease);
+}
+.rg__stage:hover .rg__cursor { opacity: 1; scale: 1; }
+.rg__track.is-drag ~ .rg__cursor { scale: .8; }
+
+.rg__foot {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap;
+  padding: 0 var(--pad); margin-top: 20px;
+}
+.rg__who { display: flex; flex-direction: column; gap: 10px; animation: rgIn .8s var(--ease); }
+@keyframes rgIn { from { opacity: 0; transform: translateY(20px); } }
+.rg__name { font: 900 clamp(40px, 5vw, 80px)/.9 var(--display); text-transform: uppercase; color: var(--accent); }
+.rg__quote { font: 700 clamp(20px, 2vw, 30px)/1.2 var(--sans); letter-spacing: -.02em; max-width: 30ch; }
+.rg__quote::before { content: '“'; } .rg__quote::after { content: '”'; }
+.rg__ctrl { display: flex; align-items: center; gap: 10px; }
+.rg__count { font: 400 13px/1 var(--mono); margin-right: 12px; opacity: .7; }
+.rg__arrow {
+  width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+  box-shadow: inset 0 0 0 2px rgba(245,243,238,.3); transition: background .3s, box-shadow .3s;
+}
+.rg__arrow svg { width: 22px; height: 22px; }
+.rg__arrow path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.rg__arrow:hover:not(:disabled) { background: var(--chalk); color: var(--ink); box-shadow: none; }
+.rg__arrow:disabled { opacity: .3; cursor: default; }
+
+@media (hover: none) { .rg__stage { cursor: auto; } .rg__cursor { display: none; } }
+@media (max-width: 760px) { .rg__title .scribble { left: auto; right: 0; } }
+```
+
+### `src/styles/club.css`
+```css
+/* Club lists */
+.cl { background: var(--chalk); }
+.cl__h { font: 800 clamp(44px, 7.4vw, 132px)/.92 var(--sans); letter-spacing: -.05em; }
+.cl__mask { display: block; overflow: hidden; padding-bottom: .06em; }
+.cl__in { display: block; }
+.cl__in.is-accent { color: var(--accent); }
+
+.cl__grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(30px, 6vw, 120px); margin-top: clamp(50px, 7vw, 110px);
+}
+.cl__aside { position: sticky; top: 110px; align-self: start; max-width: 380px; }
+.cl__img { aspect-ratio: 4/3; border-radius: 6px; }
+.cl__t { margin-top: 16px; font: 800 17px/1.3 var(--sans); }
+.cl__p { margin-top: 6px; color: var(--mute); font-size: 15px; max-width: 34ch; }
+
+.cl__lists { display: flex; flex-direction: column; gap: clamp(40px, 5vw, 72px); }
+.cl__label { display: block; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 2px solid var(--ink); font: 400 12px/1 var(--mono); }
+.cl__item {
+  font: 800 clamp(34px, 4.4vw, 72px)/.98 var(--sans); letter-spacing: -.045em;
+  transition: color .3s, transform .6s var(--ease); width: fit-content;
+}
+.cl__item:hover { color: var(--accent); transform: translateX(14px); }
+.cl__more { color: var(--ghost); }
+
+/* Deep End 50 */
+.ff {
+  --lift: 0;
+  border-radius: 0 0 calc(var(--lift) * 50%) calc(var(--lift) * 50%) / 0 0 calc(var(--lift) * 22vh) calc(var(--lift) * 22vh);
+  background: var(--paper); overflow: hidden; z-index: 2; }
+.ff__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+.ff__title { font: 900 clamp(68px, 12vw, 210px)/.8 var(--display); text-transform: uppercase; }
+.ff__mask { display: block; overflow: hidden; padding-top: .05em; }
+.ff__big { display: block; }
+.ff__intro { max-width: 28ch; color: var(--mute); font-weight: 500; }
+
+.ff__grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 28px;
+  margin-top: clamp(40px, 5vw, 80px);
+}
+.ff__item { border-top: 1px solid var(--ghost); }
+.ff__item > * {
+  display: flex; align-items: baseline; gap: 14px; padding: 13px 0;
+  font: 700 clamp(17px, 1.4vw, 21px)/1.2 var(--sans); letter-spacing: -.02em;
+  transition: color .25s, transform .5s var(--ease);
+}
+.ff__n { font: 400 11px/1 var(--mono); color: var(--mute); min-width: 2ch; }
+.ff__item:hover > * { color: var(--accent); transform: translateX(8px); }
+.ff__item.is-you > * { color: var(--accent); }
+.ff__item.is-you a::after { content: '→'; margin-left: auto; }
+
+.ff__card {
+  position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none;
+  width: 220px; aspect-ratio: 4/5; margin: -150px 0 0 24px;
+  border-radius: 8px; overflow: hidden;
+  opacity: 0; scale: .6; transition: opacity .3s, scale .5s var(--ease);
+}
+.ff__card.is-on { opacity: 1; scale: 1; }
+.ff__card .ff__ph { position: absolute; inset: 0; opacity: 0; transition: opacity .35s; }
+.ff__card .ff__ph.is-shown { opacity: 1; }
+.ff__card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(34,31,92,.78)); }
+.ff__cardname { z-index: 1; }
+.ff__cardname {
+  position: absolute; left: 12px; right: 12px; bottom: 12px;
+  font: 900 26px/.9 var(--display); text-transform: uppercase; color: var(--paper);
+}
+
+@media (max-width: 1000px) { .ff__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .cl__grid { grid-template-columns: minmax(0, 1fr); }
+  .cl__aside { position: static; }
+  .ff__card { display: none; }
+}
+@media (hover: none) { .ff__card { display: none; } }
+```
+
+### `src/styles/contact.css`
+```css
+.ct { background: var(--chalk); }
+.ct__quote { background: var(--ink); color: #fff; text-align: center; overflow: hidden; z-index: 1; min-height: 100vh; margin-top: -30vh; padding-top: calc(30vh + clamp(80px, 11vw, 180px)); display: flex; align-items: center; justify-content: center; }
+.ct__lift { will-change: transform; }
+.ct__q { font: 900 clamp(72px, 14vw, 260px)/.82 var(--display); text-transform: uppercase; }
+.ct__mask { display: block; overflow: hidden; padding-top: .04em; }
+.ct__in { display: block; transform-origin: left bottom; }
+.ct__by { display: block; margin-top: 34px; font: 400 13px/1 var(--mono); color: var(--chalk); opacity: .7; }
+
+.ct__main { padding-bottom: clamp(60px, 7vw, 110px); }
+.ct__say { font: 800 clamp(38px, 6.4vw, 116px)/1 var(--sans); letter-spacing: -.05em; }
+.ct__mail { position: relative; color: var(--accent); white-space: nowrap; display: inline-block; }
+.ct__wave { position: absolute; left: 0; bottom: -.18em; width: 100%; height: .22em; overflow: visible; }
+.ct__wave path { fill: none; stroke: var(--pink); stroke-width: 6; stroke-linecap: round; }
+.ct__mail:hover .ct__wave { animation: wave 1.2s linear infinite; }
+@keyframes wave { to { transform: translateX(-50px); } }
+.ct__mail { overflow: visible; }
+
+.ct__grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px;
+  margin-top: clamp(60px, 7vw, 110px);
+}
+.ct__block { display: flex; flex-direction: column; gap: 4px; font-size: 15px; color: var(--mute); }
+.ct__label { font: 400 12px/1 var(--mono); color: var(--ink); margin-bottom: 12px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+.ct__social { justify-self: end; }
+.ct__social a {
+  display: block; font: 800 clamp(30px, 3.2vw, 48px)/1 var(--sans); letter-spacing: -.045em;
+  transition: color .3s, transform .5s var(--ease);
+}
+.ct__social a:hover { color: var(--accent); transform: translateX(-10px); }
+
+.ct__strip { background: var(--pink); color: var(--ink); overflow: hidden; padding: 14px 0; }
+.ct__track { display: flex; width: max-content; will-change: transform; }
+.ct__track > span {
+  display: inline-flex; align-items: center; gap: 18px; padding-right: 18px; white-space: nowrap;
+  font: 900 clamp(30px, 4vw, 60px)/1 var(--display); text-transform: uppercase;
+}
+.ct__track .buoy { width: .8em; height: .8em; color: var(--chalk); }
+.ct__track .buoy circle:last-child { stroke: var(--ink); }
+
+.ct__legal {
+  display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  padding-top: 22px; padding-bottom: 22px; font: 400 12px/1 var(--mono); color: var(--mute);
+}
+
+@media (max-width: 760px) {
+  .ct__grid { grid-template-columns: minmax(0, 1fr); }
+  .ct__social { justify-self: start; }
+  .ct__say { font-size: 9.2vw; }
+}
+```
+
+### `src/styles/riso.css`
+```css
+/*
+  Riso Notice: two fluorescent inks (pink, teal) on pure white paper; where they overprint, the deep purple-navy ink.
+  Print effects live here: paper grain, misregistered second-ink headlines, duotone photos, flat ink pills, rough rules.
+*/
+:root {
+  --rough-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 8' preserveAspectRatio='none'%3E%3Cfilter id='r' x='0' y='-60%' width='100%' height='220%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .9' numOctaves='2' seed='3'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='3'/%3E%3C/filter%3E%3Crect x='0' y='2' width='800' height='3' fill='%23221f5c' filter='url(%23r)'/%3E%3C/svg%3E");
+  --rough-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 8' preserveAspectRatio='none'%3E%3Cfilter id='r' x='0' y='-60%' width='100%' height='220%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .9' numOctaves='2' seed='3'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='3'/%3E%3C/filter%3E%3Crect x='0' y='2' width='800' height='3' fill='%23ffffff' filter='url(%23r)'/%3E%3C/svg%3E");
+  --rough-pale: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 6' preserveAspectRatio='none'%3E%3Cfilter id='r' x='0' y='-60%' width='100%' height='220%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .9' numOctaves='2' seed='5'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='3'/%3E%3C/filter%3E%3Crect x='0' y='2' width='800' height='2' fill='%23c9c3e6' filter='url(%23r)'/%3E%3C/svg%3E");
+  --misreg: .028em -.018em 0 var(--pink);
+  --misreg-big: .022em -.014em 0 var(--pink);
+}
+
+/* Paper grain over everything */
+body::after {
+  content: ''; position: fixed; inset: 0; z-index: 90; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .13  0 0 0 0 .12  0 0 0 0 .36  0 0 0 1.5 -.62'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 240px 240px; opacity: .2;
+}
+
+/* Dark grounds: the pink ink is the accent there */
+.rg, .menu, .ct__quote { --accent: var(--pink); }
+
+/* Flat ink pills, no shadow, no glow */
+.pill { background: var(--ink); color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+.pill:hover { background: var(--accent); }
+.pill--accent { background: var(--accent); color: #fff; }
+.pill--accent:hover { background: var(--ink); color: #fff; }
+.on-green .pill--accent { background: var(--ink); }
+.pill__dots i { background: var(--pink); }
+.hdr__mark { background: var(--ink); color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+.hdr__mark .buoy { color: #fff; }
+.hdr__mark .buoy circle:last-child, .rail__buoy .buoy circle:last-child { stroke: var(--pink) !important; }
+.rail__buoy { color: #fff; }
+.ss__btn:hover { transform: scale(1.06); }
+
+/* Misregistered second ink behind the headlines */
+.hero__title, .rg__title, .ct__q { text-shadow: var(--misreg-big); }
+.mf__big, .mo__lines, .ss__title, .ff__title, .cl__h, .ct__say, .menu__link { text-shadow: var(--misreg); }
+.mo__lines { text-shadow: .022em -.014em 0 var(--pink); }
+.ss__title .scribble { color: #fff; text-shadow: .04em .03em 0 var(--pink); }
+.scribble { text-shadow: .035em .03em 0 var(--pink); }
+.rg .scribble { color: #fff; }
+.hero__scribble { text-shadow: none; }
+.mf__big span:nth-child(2), .ct__mail { text-shadow: var(--misreg); }
+
+/* Photos: two-ink duotones (pink or teal) on a coloured backing, shadows floored at the overprint */
+.hero__frame, .mf__card, .mo__pill, .rg__card, .ff__card { isolation: isolate; background: var(--pink); }
+.hero__frame, .mo__pill:nth-of-type(even), .mf__card:nth-child(even), .rg__card:nth-child(even), .ff__card { background: var(--accent); }
+.hero__frame::before, .mf__card::before, .mo__pill::before, .rg__card::before, .ff__card::before {
+  content: ''; position: absolute; inset: 0; background: var(--ink); mix-blend-mode: lighten; pointer-events: none;
+}
+.hero__frame::before { z-index: 1; }
+.hero__shade { z-index: 2; }
+.hero__frame img.media, .mf__card img.media, .mo__pill img.media, .rg__card img.media, .ff__card img.media,
+.hero__frame video.media {
+  filter: grayscale(1) contrast(1.3) brightness(1.3); mix-blend-mode: multiply;
+}
+.cl__img { filter: grayscale(1) contrast(1.3) brightness(1.1) url(#riso-teal); }
+
+/* Rough printed rules */
+.hero__bar { border-top-color: transparent; background: var(--rough-white) left top / 100% 8px no-repeat; background-origin: border-box; }
+.ss__row { border-top-color: transparent; background: var(--rough-white) left top / 100% 8px no-repeat; background-origin: border-box; }
+.ss__row:last-child { border-bottom-color: transparent; background: var(--rough-white) left top / 100% 8px no-repeat, var(--rough-white) left bottom / 100% 8px no-repeat; background-origin: border-box; }
+.cl__label, .ct__label { border-bottom-color: transparent; background: var(--rough-ink) left bottom / 100% 8px no-repeat; background-origin: border-box; }
+.ff__item { border-top-color: transparent; background: var(--rough-pale) left top / 100% 6px no-repeat; background-origin: border-box; }
+
+/* Timetable field: solid teal ink, pink fill bars, overprint tracks */
+.ss__tab { text-shadow: none; }
+.ss__row:hover .ss__btn.is-ghost { color: var(--tea); }
+
+/* Quote: near white on the overprint ink */
+.ct__by { color: #fff; opacity: .85; }
+```
+
+## Done when
+- `npm run build` (type check + build) passes and `npm run lint` reports no warnings or errors.
+- The dev server opens on the hero: the photo opens out of a rounded card, "WE SWIM / ALL YEAR" rises letter by
+  letter, "even in January" writes itself in with its swash, and the next-dip bar fades up; the rail on the left
+  shows the clock, the water temperature and a breathing wave meter.
+- Scrolling: the white panel rides over the pinned hero, the statement fills in word by word, six photos land on a
+  pile behind "EVERY. SINGLE. MORNING.", the mosaic opens its photo pills inside the words, the green timetable opens
+  out of a capsule, a bubbling seam carries you into the forest Regulars, another into the chalk Club, the Deep End
+  50 staggers in, and the white panel lifts away over the green quote; the marquee follows the scroll's speed and
+  direction; the depth readout counts to 2.0 m.
+- Interactions: the Menu opens and closes (and Escape closes it), its links glide to their blocks; the header
+  wordmark hides on the way down and returns on the way up; the timetable tabs switch and their rows rise in again;
+  the carousel drags with the mouse, snaps, and follows the arrows and arrow keys; hovering a name in the 50 shows the
+  trailing photo card; the lifebuoy in the rail glides to the top.
+- No console errors, no requests to any other host, no horizontal scroll at 1280 × 720, 1440 × 900, 1920 × 1080,
+  2560 × 1080, 768 × 1024 and 390 × 844.
+
+## Gotchas
+- No `StrictMode` in `src/main.tsx`: the scroll motion attaches to the rendered page once; a second mount would add
+  every ScrollTrigger and the Lenis ticker twice.
+- Keep the stylesheet import order in `src/main.tsx` (and `lenis/dist/lenis.css` first): later files override
+  earlier rules at the same specificity.
+- `Seam` must sit directly after the section it rises out of: it reads `previousElementSibling` to push that section
+  up, and its `color` must match the next section's background.
+- The hero's pin has no spacing on purpose: the manifesto panel's rounded top is what slides over the hero.
+- `public/` paths in `content.ts` are relative (`img/…`) and `base` is `'./'`, so the build also works from a
+  sub-folder.
+- The in-app browser pane of some editors pauses `requestAnimationFrame` while hidden, so the page can look stuck
+  there; check the site in a normal browser tab.

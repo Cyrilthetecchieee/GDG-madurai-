@@ -1,0 +1,362 @@
+/*
+  GDG Madurai — Site-Wide 4-Color Typography Discipline on White (#FFFFFF / #F8F9FA).
+  Blue #4285F4 · Red #EA4335 · Yellow #E3A000 (text) / #FBBC04 (swashes/icons) · Green #34A853.
+  Zero drop shadows, zero glows, zero text gradients.
+*/
+:root {
+  --paper: #FFFFFF;
+  --chalk: #FFFFFF;
+  --surface: #F8F9FA;
+  --ink: #202124;
+  --ink-2: #3C4043;
+  --ghost: #DADCE0;
+  --mute: #5F6368;
+
+  --gdg-blue: #4285F4;
+  --gdg-red: #EA4335;
+  --gdg-yellow: #FBBC04;
+  --gdg-yellow-ink: #E3A000;
+  --gdg-green: #34A853;
+
+  /* Blueprint compatibility slots */
+  --accent: var(--gdg-blue);
+  --accent-deep: #1A73E8;
+  --pink: var(--gdg-green);
+  --tea: #E8F0FE;
+  --clay: var(--gdg-red);
+
+  --rough-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 8' preserveAspectRatio='none'%3E%3Cfilter id='r' x='0' y='-60%' width='100%' height='220%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .9' numOctaves='2' seed='3'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='3'/%3E%3C/filter%3E%3Crect x='0' y='2' width='800' height='3' fill='%23202124' filter='url(%23r)'/%3E%3C/svg%3E");
+  --rough-pale: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 6' preserveAspectRatio='none'%3E%3Cfilter id='r' x='0' y='-60%' width='100%' height='220%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .9' numOctaves='2' seed='5'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='3'/%3E%3C/filter%3E%3Crect x='0' y='2' width='800' height='2' fill='%23dadce0' filter='url(%23r)'/%3E%3C/svg%3E");
+}
+
+html,
+body,
+main,
+.page,
+section,
+footer {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+/* Subtle paper grain over everything */
+body::after {
+  content: ''; position: fixed; inset: 0; z-index: 90; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .125  0 0 0 0 .129  0 0 0 0 .141  0 0 0 1.5 -.62'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+  opacity: 0.04;
+}
+
+/* 1. Left Rail & Header */
+.rail {
+  background: var(--paper);
+  color: var(--ink);
+  border-right: 1px solid var(--ghost);
+  box-shadow: none;
+}
+.rail::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(
+    180deg,
+    var(--gdg-blue) 0 25%,
+    var(--gdg-red) 25% 50%,
+    var(--gdg-yellow) 50% 75%,
+    var(--gdg-green) 75% 100%
+  );
+  pointer-events: none;
+}
+.rail__buoy { color: var(--ink); }
+
+.pill {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--ghost);
+  box-shadow: none;
+}
+.pill:hover { background: var(--surface); color: var(--ink); border-color: var(--ink); }
+.pill--accent {
+  background: var(--gdg-blue);
+  color: #FFFFFF;
+  border: 1px solid var(--gdg-blue);
+}
+.pill--accent:hover { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+.on-green .pill--accent { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+.pill__dots i { background: var(--ink); }
+
+.hdr__mark {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--ghost);
+  box-shadow: none;
+}
+.hdr__mark .buoy { color: var(--ink); }
+
+/* Menu overlay: #FFFFFF links on #202124 with ordered 4-color hover */
+.menu {
+  background: var(--ink);
+  color: #FFFFFF;
+}
+.menu__row { border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+.menu__link { color: #FFFFFF; text-shadow: none; }
+.menu__row:nth-child(1):hover .menu__link { color: var(--gdg-blue); }
+.menu__row:nth-child(2):hover .menu__link { color: var(--gdg-green); }
+.menu__row:nth-child(3):hover .menu__link { color: var(--gdg-yellow); }
+.menu__row:nth-child(4):hover .menu__link { color: var(--gdg-red); }
+.menu__row:nth-child(5):hover .menu__link { color: var(--gdg-blue); }
+.menu__foot { color: var(--ghost); opacity: 1; }
+
+/* text-shadow ONLY on section display headlines — never on body copy, rows, lists, or metadata */
+.hero__title,
+.mf__big,
+.mo__lines,
+.ss__title,
+.rg__title,
+.cl__h,
+.ff__title,
+.ct__q {
+  text-shadow: 0.02em 0.02em 0 rgba(66, 133, 244, 0.22);
+}
+.ct__say,
+.scribble,
+.ss__tab,
+.ss__row,
+.cl__item,
+.ff__item,
+.rg__quote,
+.rg__name,
+.mo__cap,
+.ct__block,
+.ct__legal {
+  text-shadow: none;
+}
+
+/* 2. Hero: #202124 headline over light editorial scrim, #34A853 scribble + #FBBC04 swash */
+.hero {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+.hero__shade {
+  z-index: 2;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.45) 42%,
+    rgba(255, 255, 255, 0.78) 74%,
+    rgba(255, 255, 255, 0.96) 100%
+  );
+}
+.hero__dim { background: var(--paper); }
+.hero__title { color: var(--ink); }
+.hero__scribble { color: var(--gdg-green); text-shadow: none; }
+.hero__swash path { stroke: var(--gdg-yellow); }
+.hero__bar {
+  border-top-color: transparent;
+  background: linear-gradient(
+    90deg,
+    var(--gdg-blue) 0 25%,
+    var(--gdg-red) 25% 50%,
+    var(--gdg-yellow) 50% 75%,
+    var(--gdg-green) 75% 100%
+  ) left top / 100% 3px no-repeat;
+  background-origin: border-box;
+  color: var(--mute);
+}
+.hero__k { color: var(--mute); opacity: 1; }
+.hero__k--lead { color: var(--ink); font-weight: 700; }
+.hero__when { color: var(--ink); }
+.hero__deg { color: var(--gdg-blue); }
+
+/* Natural desaturated Madurai imagery (no heavy neon duotone washes) */
+.media img,
+.hero__img,
+img.media,
+video.media {
+  filter: saturate(0.82) contrast(1.04);
+}
+.hero__frame, .mf__card, .mo__pill, .rg__card, .ff__card {
+  isolation: isolate;
+  background: var(--surface);
+}
+.hero__frame::before, .mf__card::before, .mo__pill::before, .rg__card::before, .ff__card::before {
+  content: none;
+}
+.cl__img { filter: saturate(0.82) contrast(1.04); }
+
+/* 3. Manifesto: #202124 pile words with only colored periods (Blue, Red, Green) */
+.mf, .mf__stage { background-color: var(--paper); color: var(--ink); }
+.mf__big > span,
+.mf__big span:nth-child(2) { color: var(--ink); }
+.mf__dot--0 { color: var(--gdg-blue); }
+.mf__dot--1 { color: var(--gdg-red); }
+.mf__dot--2 { color: var(--gdg-green); }
+
+/* 4. Mosaic: Iconic Madurai / filter coffee (Blue) / bold (Yellow ink) / builders (Red) */
+.mo { background-color: var(--paper); color: var(--ink); }
+.mo__word,
+.mo__line:nth-child(2) .mo__word,
+.mo__line:nth-child(4) .mo__word { color: var(--ink); }
+.mo__word.is-blue { color: var(--gdg-blue); }
+.mo__word.is-yellow { color: var(--gdg-yellow-ink); }
+.mo__word.is-red { color: var(--gdg-red); }
+.mo__cap { color: var(--mute); }
+
+/* 5. Sessions: #F8F9FA capsule band, semantic fill bar states, #34A853 scribble + #FBBC04 swash */
+.ss {
+  background-color: var(--surface);
+  color: var(--ink);
+  border-top: 1px solid var(--ghost);
+  border-bottom: 1px solid var(--ghost);
+}
+.ss__title { color: var(--ink); }
+.ss__title .scribble {
+  color: var(--gdg-green);
+  text-shadow: none;
+}
+.ss__swash {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.22em;
+  width: 100%;
+  height: 0.32em;
+  overflow: visible;
+  pointer-events: none;
+}
+.ss__swash path {
+  fill: none;
+  stroke: var(--gdg-yellow);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.ss__tab { color: var(--ink-2); text-shadow: none; }
+.ss__tab.is-on { color: var(--gdg-blue); }
+.ss__tab.is-on::after { background: var(--gdg-blue); }
+.ss__row {
+  border-top-color: transparent;
+  background: var(--rough-ink) left top / 100% 8px no-repeat;
+  background-origin: border-box;
+}
+.ss__row:last-child {
+  border-bottom-color: transparent;
+  background: var(--rough-ink) left top / 100% 8px no-repeat, var(--rough-ink) left bottom / 100% 8px no-repeat;
+  background-origin: border-box;
+}
+.ss__row::before { background: var(--paper); }
+.ss__row:hover { color: var(--ink); }
+.ss__track { background: var(--ghost); }
+.ss__row:hover .ss__track { background: var(--ghost); }
+.ss__fill { background: var(--gdg-blue); }
+.ss__row.is-open .ss__fill { background: var(--gdg-blue); }
+.ss__row.is-confirmed .ss__fill { background: var(--gdg-green); }
+.ss__row.is-almost .ss__fill { background: var(--gdg-yellow-ink); }
+.ss__row.is-waitlist .ss__fill { background: var(--gdg-red); }
+.ss__btn {
+  background: var(--ink);
+  color: #FFFFFF;
+}
+.ss__row:hover .ss__btn { background: var(--gdg-blue); color: #FFFFFF; }
+.ss__btn.is-ghost {
+  background: transparent;
+  color: var(--gdg-red);
+  border: 2px solid var(--gdg-red);
+  box-shadow: none;
+}
+.ss__row:hover .ss__btn.is-ghost {
+  background: transparent;
+  color: var(--gdg-red);
+  border-color: var(--gdg-red);
+}
+.ss__more { color: var(--ink); }
+.ss__more:hover { color: var(--gdg-blue); }
+
+/* 6. The Regulars: charcoal #202124 for seam contrast, #FBBC04 scribble, #4285F4 cursor, #34A853 speaker name */
+.rg {
+  background-color: var(--ink);
+  color: #FFFFFF;
+}
+.rg .scribble { color: var(--gdg-yellow); text-shadow: none; }
+.rg__intro { color: var(--ghost); }
+.rg__card::after { background: var(--ink); opacity: calc(var(--k) * 0.35); }
+.rg__cursor { background: var(--gdg-blue); color: #FFFFFF; }
+.rg__name { color: var(--gdg-green); }
+.rg__quote { color: var(--surface); }
+.rg__arrow {
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  box-shadow: none;
+  color: #FFFFFF;
+}
+.rg__arrow:hover:not(:disabled) {
+  background: #FFFFFF;
+  color: var(--ink);
+  border-color: #FFFFFF;
+}
+
+/* 7. The Hub (Club): list labels accented Blue / Green / Red, items shift to section accent on hover */
+.cl { background-color: var(--paper); color: var(--ink); }
+.cl__in.is-accent { color: var(--gdg-blue); }
+.cl__p { color: var(--mute); }
+.cl__list .cl__item { color: var(--ink); }
+.cl__list--0 .cl__label { color: var(--gdg-blue); }
+.cl__list--0 .cl__item:hover { color: var(--gdg-blue); }
+.cl__list--1 .cl__label { color: var(--gdg-green); }
+.cl__list--1 .cl__item:hover { color: var(--gdg-green); }
+.cl__list--2 .cl__label { color: var(--gdg-red); }
+.cl__list--2 .cl__item:hover { color: var(--gdg-red); }
+.cl__more,
+.cl__list .cl__more { color: var(--mute); }
+
+/* 8. The Madurai 50: numbers #5F6368, entries #202124 -> #4285F4 hover, #50 in #4285F4 */
+.ff { background-color: var(--paper); color: var(--ink); }
+.ff__intro, .ff__n { color: var(--mute); }
+.ff__item > * { color: var(--ink); }
+.ff__item:hover > *, .ff__item.is-you > * { color: var(--gdg-blue); }
+
+/* 9. Contact / Footer: #F8F9FA contrast quote band, #202124 copy, blue "future", green "together." */
+.ct { background-color: var(--paper); color: var(--ink); }
+.ct__quote {
+  background-color: var(--surface);
+  color: var(--ink);
+  border-top: 1px solid var(--ghost);
+}
+.ct__q { color: var(--ink); }
+.ct__accent-blue { color: var(--gdg-blue); }
+.ct__accent-green { color: var(--gdg-green); }
+.ct__by { color: var(--mute); opacity: 1; }
+.ct__say { color: var(--ink); }
+.ct__mail { color: var(--ink); }
+.ct__mail:hover { color: var(--gdg-blue); }
+.ct__wave path { stroke: var(--gdg-yellow); }
+.ct__mail:hover .ct__wave path { stroke: var(--gdg-blue); }
+.ct__block { color: var(--mute); }
+.ct__social a:hover { color: var(--gdg-blue); }
+
+.ct__strip {
+  background: var(--surface);
+  color: var(--ink);
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-image: linear-gradient(
+    90deg,
+    var(--gdg-blue) 0 25%,
+    var(--gdg-red) 25% 50%,
+    var(--gdg-yellow) 50% 75%,
+    var(--gdg-green) 75% 100%
+  ) 1;
+}
+.ct__track .buoy { color: var(--ink); }
+.ct__legal { color: var(--ink); }
+
+/* Rough printed rules */
+.cl__label, .ct__label {
+  border-bottom-color: transparent;
+  background: var(--rough-ink) left bottom / 100% 8px no-repeat;
+  background-origin: border-box;
+}
+.ff__item {
+  border-top-color: transparent;
+  background: var(--rough-pale) left top / 100% 6px no-repeat;
+  background-origin: border-box;
+}
